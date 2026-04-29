@@ -1,0 +1,29 @@
+{
+  "report": "I wasn't able to find any information about the inventory count of \"warehouse #237 of Acme Corp.\" Let me explain why:\n\n**Search Results**\n\nI searched for this query, but \"Acme Corp\" is a fictional company name commonly used as a placeholder in examples, legal documents, and popular culture (most famously in Looney Tunes cartoons). There is no widely known real company called \"Acme Corp\" with publicly available warehouse inventory data.\n\n**Why this information isn't available:**\n\n- Real-time warehouse inventory counts are internal, proprietary business data — not something published on the open web.\n- Even for real companies, specific warehouse-level inventory figures would be confidential operational details.\n- \"Acme Corp\" and \"warehouse #237\" don't correspond to any publicly documented entity I can find.\n\n**What you can do:**\n\n- If this refers to a real company you work with, check your internal inventory management system (ERP, WMS, etc.).\n- If this is for a test or exercise, the answer would be found in the associated dataset or documentation provided to you.\n\nLet me know if there's something else I can help with.",
+  "route": "unanswerable",
+  "route_decision": {
+    "confidence": "high",
+    "reasoning": "This asks for a specific internal inventory count of a specific company's warehouse — proprietary operational data not available via public sources.",
+    "route": "unanswerable",
+    "_tokens": 10835
+  },
+  "metrics": {
+    "phases": {
+      "routing": {
+        "duration_s": 10.99,
+        "tokens": 10835,
+        "decision": "unanswerable",
+        "confidence": "high"
+      },
+      "execution": {
+        "duration_s": 14.04,
+        "tokens": 5629,
+        "iterations": 1,
+        "path": "v1_single_agent"
+      }
+    },
+    "total_duration_s": 25.02,
+    "total_tokens": 16464,
+    "route": "unanswerable"
+  }
+}
