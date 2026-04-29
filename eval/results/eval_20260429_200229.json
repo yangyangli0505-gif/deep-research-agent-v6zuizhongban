@@ -1,0 +1,977 @@
+[
+  {
+    "query_data": {
+      "id": "Q1_factual",
+      "type": "factual",
+      "difficulty": "easy",
+      "query": "Who won the 2024 Turing Award and what is their main contribution?",
+      "expected_aspects": [
+        "winner identity (Andrew Barto and Richard Sutton)",
+        "main contribution (reinforcement learning)",
+        "year of award",
+        "context or background"
+      ],
+      "notes": "Simple lookup. Tests baseline competence. Both v1 and v2 should ace this."
+    },
+    "runs": {
+      "v1": {
+        "version": "v1",
+        "report": "## 2024 Turing Award Winners\n\n**Andrew Barto** and **Richard Sutton** were named the recipients of the 2024 ACM A.M. Turing Award — often called the \"Nobel Prize of computing\" — for **developing the conceptual and algorithmic foundations of reinforcement learning**.\n\n### Their Contribution\n\nStarting in the 1980s, Barto and Sutton introduced the core ideas, built the mathematical foundations, and developed key algorithms for **reinforcement learning (RL)** — a branch of AI where an agent learns to make decisions by interacting with an environment and receiving rewards or penalties. Their work laid the groundwork for many modern AI breakthroughs, including game-playing agents (like AlphaGo), robotics, and the training techniques behind today's large language models.\n\n### About the Winners\n\n- **Andrew Barto** is Professor Emeritus at the University of Massachusetts Amherst. He holds a BS in Mathematics from the University of Michigan and MS/PhD degrees in Computer and Communication Sciences from the same institution.\n- **Richard Sutton** is a Professor of Computing Science at the University of Alberta and Chief Scientific Advisor of the Alberta Machine Intelligence Institute (Amii). He previously served as a Distinguished Research Scientist at DeepMind (2017–2023). He holds a BA in Psychology from Stanford and MS/PhD degrees from UMass Amherst.\n\nThe two began collaborating in 1978 at UMass Amherst, where Barto was Sutton's PhD and postdoctoral advisor. Their partnership has spanned over four decades.\n\nThe award carries a **$1 million prize**, shared between the recipients. The last time the Turing Award recognized AI research was in 2018, when Yoshua Bengio, Yann LeCun, and Geoffrey Hinton were honored for their work on deep neural networks.\n\n**Sources:**\n- [AIhub](https://aihub.org/2025/03/06/andrew-barto-and-richard-sutton-win-2024-turing-award/)\n- [U.S. National Science Foundation](https://www.nsf.gov/news/ai-pioneers-andrew-barto-richard-sutton-win-2024-turing)\n- [ACM Awards](https://awards.acm.org/about/2024-turing)",
+        "duration_s": 21.55,
+        "iterations": 3,
+        "input_tokens": 18554,
+        "output_tokens": 715,
+        "total_tokens": 19269,
+        "error": null,
+        "score": {
+          "citation": 9,
+          "citation_reason": "Three credible, verifiable sources (AIhub, NSF, ACM) with URLs are provided, supporting all major claims; a minor deduction only because individual claims aren't inline-cited to specific sources.",
+          "clarity": 10,
+          "clarity_reason": "Excellent structure with clear headers, bullet points for biographical details, bold highlights for key terms, logical flow from announcement through context, and a clean sources section at the end.",
+          "completeness": 10,
+          "completeness_reason": "All expected aspects are thoroughly covered: winner identity (Barto and Sutton), main contribution (reinforcement learning), year (2024), and rich context including bios, collaboration history, prize amount, and historical comparison.",
+          "depth": 9,
+          "depth_reason": "Rich in specifics — exact degrees, institutions, collaboration start date, DeepMind tenure years, $1M prize, practical RL applications, and historical Turing Award context — going well beyond a surface-level answer.",
+          "overall_comment": "This is a high-quality factual report that thoroughly answers the query with accurate detail, strong sourcing, and clean presentation. The only minor improvement would be inline citations tying specific claims to specific sources, but overall this is an exemplary response to a factual research question.",
+          "total_score": 38
+        }
+      },
+      "v2": {
+        "version": "v2",
+        "report": "# 2024 Turing Award: Report\n\nAndrew G. Barto and Richard S. Sutton were named co-recipients of the 2024 ACM A.M. Turing Award for developing the conceptual and algorithmic foundations of reinforcement learning (RL). Their decades-long collaboration, beginning in the 1980s, established RL as one of the most important approaches in artificial intelligence.\n\n## Recipients and Background\n\nThe award recognizes **Andrew G. Barto**, Professor Emeritus at the University of Massachusetts Amherst, and **Richard S. Sutton**, Professor at the University of Alberta and research scientist at Keen Technologies. Sutton was originally Barto's Ph.D. student at UMass Amherst, and their advisor-student relationship evolved into a foundational research partnership [https://www.cics.umass.edu/news/barto-2024-acm-turing-award].\n\n## Recognized Contributions\n\nStarting in the 1980s, Barto and Sutton introduced the main ideas, constructed the mathematical foundations, and developed key algorithms for reinforcement learning — a branch of machine learning that teaches software agents to make decisions through interaction with an environment [https://www.cics.umass.edu/news/barto-2024-acm-turing-award]. Their textbook, *Reinforcement Learning: An Introduction* (1998), became the standard reference in the field and has been cited over 75,000 times [https://www.cics.umass.edu/news/barto-2024-acm-turing-award].\n\nRL is now recognized as one of the most important techniques for building artificially intelligent systems, underpinning advances in robotics, game-playing AI, and large language model alignment, among other areas.\n\n## About the Award\n\nThe ACM A.M. Turing Award, often called the \"Nobel Prize of Computing,\" carries a $1 million prize with financial support from Google Inc. [https://www.cics.umass.edu/news/barto-2024-acm-turing-award].\n\n## Conflicts\n\nNo conflicting information was found across the research findings.\n\n## Gaps\n\n- The findings rely primarily on a single institutional source (UMass Amherst). Independent reporting from major news outlets or ACM's own detailed citation would strengthen the picture.\n- Specific algorithmic contributions (e.g., temporal-difference learning, actor-critic methods) are not detailed in the available findings.\n- Broader context on how the selection committee weighed RL's recent impact (such as its role in training large language models) is not covered.\n\n## Sources\n\n- https://www.cics.umass.edu/news/barto-2024-acm-turing-award\n- https://awards.acm.org/about/2024-turing\n- https://www.linkedin.com/posts/association-for-computing-machinery_meet-the-recipients-of-the-2024-acm-am-activity-7302991343545393154-KFZF",
+        "duration_s": 49.36,
+        "total_tokens": 54069,
+        "n_sub_questions": 1,
+        "phase_metrics": {
+          "planning": {
+            "duration_s": 8.05,
+            "input_tokens": 10674,
+            "output_tokens": 149
+          },
+          "researching": {
+            "duration_s": 28.49,
+            "total_tokens": 36709,
+            "n_researchers": 1
+          },
+          "synthesizing": {
+            "duration_s": 12.82,
+            "input_tokens": 5737,
+            "output_tokens": 800
+          }
+        },
+        "plan": {
+          "main_question": "Who won the 2024 Turing Award and what is their main contribution?",
+          "sub_questions": [
+            {
+              "id": "q1",
+              "question": "Who was announced as the winner of the 2024 ACM A.M. Turing Award, and what were their primary contributions to computing that the award recognized?",
+              "rationale": "This is a straightforward factual lookup that covers both parts of the user's question — the winner's identity and their main contribution — in a single query."
+            }
+          ]
+        },
+        "findings": [
+          {
+            "confidence": "high",
+            "key_facts": [
+              {
+                "fact": "Andrew G. Barto and Richard S. Sutton were named co-recipients of the 2024 ACM A.M. Turing Award.",
+                "source_url": "https://www.cics.umass.edu/news/barto-2024-acm-turing-award"
+              },
+              {
+                "fact": "The award recognized their work in developing the conceptual and algorithmic foundations of reinforcement learning (RL), a branch of artificial intelligence.",
+                "source_url": "https://www.cics.umass.edu/news/barto-2024-acm-turing-award"
+              },
+              {
+                "fact": "In a series of papers beginning in the 1980s, Barto and Sutton introduced the main ideas, constructed the mathematical foundations, and developed important algorithms for reinforcement learning.",
+                "source_url": "https://www.cics.umass.edu/news/barto-2024-acm-turing-award"
+              },
+              {
+                "fact": "Their textbook 'Reinforcement Learning: An Introduction' (1998) is the standard reference in the field and has been cited over 75,000 times.",
+                "source_url": "https://www.cics.umass.edu/news/barto-2024-acm-turing-award"
+              },
+              {
+                "fact": "The Turing Award carries a $1 million prize with financial support from Google Inc. and is often referred to as the 'Nobel Prize of Computing.'",
+                "source_url": "https://www.cics.umass.edu/news/barto-2024-acm-turing-award"
+              },
+              {
+                "fact": "Sutton was originally Barto's Ph.D. student at UMass Amherst; Sutton is now a professor at the University of Alberta and a research scientist at Keen Technologies.",
+                "source_url": "https://www.cics.umass.edu/news/barto-2024-acm-turing-award"
+              }
+            ],
+            "sources": [
+              "https://www.cics.umass.edu/news/barto-2024-acm-turing-award",
+              "https://awards.acm.org/about/2024-turing",
+              "https://www.linkedin.com/posts/association-for-computing-machinery_meet-the-recipients-of-the-2024-acm-am-activity-7302991343545393154-KFZF"
+            ],
+            "summary": "The 2024 ACM A.M. Turing Award was awarded to Andrew G. Barto (Professor Emeritus, UMass Amherst) and Richard S. Sutton (Professor, University of Alberta) for developing the conceptual and algorithmic foundations of reinforcement learning (RL), a machine learning technique that teaches software to make decisions and is one of the most important approaches for creating artificially intelligent systems.",
+            "_tokens": 36709,
+            "_iterations": 5,
+            "sub_question": "Who was announced as the winner of the 2024 ACM A.M. Turing Award, and what were their primary contributions to computing that the award recognized?",
+            "sub_id": "q1"
+          }
+        ],
+        "score": {
+          "citation": 6,
+          "citation_reason": "Inline citations are present and traceable, but nearly all claims rely on a single institutional source; two of the three listed sources aren't cited inline in the body.",
+          "clarity": 9,
+          "clarity_reason": "Excellent structure with clear headers, logical progression, concise prose, and a useful Gaps section that adds transparency — easy to read and well-organized throughout.",
+          "completeness": 9,
+          "completeness_reason": "Covers all four expected aspects (winner identity, reinforcement learning contribution, year, and background context) thoroughly, plus adds self-aware gap analysis.",
+          "depth": 7,
+          "depth_reason": "Includes specific facts like the 75,000+ textbook citations, $1M prize, advisor-student relationship, and RL application areas, though it lacks detail on specific algorithmic contributions as it honestly acknowledges.",
+          "overall_comment": "A well-crafted, accurate report that hits all expected aspects with good specificity and honest self-assessment of its limitations. The main weakness is source diversity — it leans heavily on one institutional page — but the information presented is correct, well-organized, and appropriately detailed for a factual query.",
+          "total_score": 31
+        }
+      }
+    }
+  },
+  {
+    "query_data": {
+      "id": "Q2_comparative",
+      "type": "comparative",
+      "difficulty": "medium",
+      "query": "Compare LightGBM and XGBoost for time-series anomaly detection: which one performs better and why?",
+      "expected_aspects": [
+        "algorithmic differences (leaf-wise vs level-wise, GOSS, EFB)",
+        "performance benchmarks or studies cited",
+        "training speed and memory comparison",
+        "trade-offs and when to use which"
+      ],
+      "notes": "Multi-angle comparison. v2's parallel sub-agents should excel here."
+    },
+    "runs": {
+      "v1": {
+        "version": "v1",
+        "report": "Now I have enough information from multiple sources to provide a well-rounded comparison. Let me compile the answer.\n\n---\n\n## LightGBM vs XGBoost for Time-Series Anomaly Detection\n\nNeither algorithm is universally \"better\" — the winner depends on your data characteristics, scale, and latency requirements. That said, **LightGBM tends to have a practical edge** in most time-series anomaly detection scenarios. Here's why.\n\n### Core Architectural Differences\n\n| Aspect | XGBoost | LightGBM |\n|---|---|---|\n| Tree growth | Level-wise (depth-first) | Leaf-wise (best-first) |\n| Splitting | Pre-sorted or histogram | Histogram-based (GOSS + EFB) |\n| Training speed | Slower on large datasets | 2–10x faster typically |\n| Memory usage | Higher | Lower (histogram binning) |\n| Extrapolation | Cannot extrapolate beyond training range | Supports `linear_tree` for extrapolation |\n\n### Where LightGBM Wins\n\n**1. Speed and scalability.** LightGBM's Gradient-based One-Side Sampling (GOSS) and Exclusive Feature Bundling (EFB) make it significantly faster on high-volume time-series data. For real-time or streaming anomaly detection, this matters a lot.\n*(Source: [Analytics Vidhya](https://www.analyticsvidhya.com/blog/2017/06/which-algorithm-takes-the-crown-light-gbm-vs-xgboost/))*\n\n**2. Handling trends via `linear_tree`.** Standard gradient-boosted trees (both XGBoost and LightGBM) cannot extrapolate — they can only predict values within the range seen during training. This is a serious limitation for time-series with trends. LightGBM's `linear_tree` option uses piecewise linear regression in leaf nodes instead of constants, enabling it to capture linear trends. XGBoost has no equivalent built-in feature.\n*(Source: [Towards Data Science](https://towardsdatascience.com/xgboost-for-timeseries-lightgbm-is-a-bigger-boat-197864013e88/))*\n\n**3. Leaf-wise growth captures subtle anomalies.** The leaf-wise strategy reduces loss more aggressively per split, which can help detect nuanced anomaly patterns in complex feature spaces — though it also increases overfitting risk if `max_depth` isn't tuned.\n\n### Where XGBoost Wins\n\n**1. Robustness with smaller datasets.** XGBoost's level-wise growth is more conservative and less prone to overfitting, which matters when anomaly-labeled data is scarce.\n\n**2. Anomaly detection with class imbalance.** Research on fraud detection (a form of anomaly detection) shows XGBoost combined with SMOTE/ADASYN can achieve recall above 99% and AUC of 1.000. LightGBM performs comparably (Precision 0.95, F1 0.92, AUC 0.97) but XGBoost sometimes edges ahead on recall in imbalanced settings.\n*(Source: [arXiv 2406.04658](https://arxiv.org/html/2406.04658v2))*\n\n**3. Maturity and ecosystem.** XGBoost has broader community support and more battle-tested integrations for production deployment.\n\n### Practical Recommendation\n\n- **Large-scale, streaming, or real-time anomaly detection** → LightGBM (speed advantage is decisive)\n- **Time-series with trends or drift** → LightGBM with `linear_tree=True` (XGBoost simply can't extrapolate)\n- **Small datasets or heavily imbalanced labels** → XGBoost (more conservative, slightly better recall)\n- **Best overall approach** → Ensemble both as meta-learners (as shown in the arXiv study, stacking XGBoost + LightGBM with a neural network secondary classifier outperformed individual models by ~5–6%)\n\nThe bottom line: for time-series anomaly detection specifically, LightGBM's speed, lower memory footprint, and `linear_tree` capability give it a structural advantage. XGBoost remains the safer choice when data is limited or you need maximum recall on rare anomalies.",
+        "duration_s": 98.26,
+        "iterations": 9,
+        "input_tokens": 161311,
+        "output_tokens": 1411,
+        "total_tokens": 162722,
+        "error": null,
+        "score": {
+          "citation": 5,
+          "citation_reason": "Three sources are cited (Analytics Vidhya, Towards Data Science, arXiv), but several quantitative claims (2-10x speed, ~5-6% ensemble improvement, overfitting characteristics) lack citations, and the overall citation coverage is inconsistent.",
+          "clarity": 9,
+          "clarity_reason": "Excellent structure with an upfront summary, a clean comparison table, clearly separated sections for each algorithm's strengths, and actionable practical recommendations — easy to scan and logically organized.",
+          "completeness": 8,
+          "completeness_reason": "All four expected aspects (algorithmic differences, benchmarks, speed/memory, trade-offs) are covered, though benchmark evidence is limited to one primary study and general claims rather than multiple rigorous time-series-specific comparisons.",
+          "depth": 7,
+          "depth_reason": "Includes specific metrics from the arXiv study, the linear_tree insight, and a stacking ensemble recommendation with numbers, but the analysis leans on fraud detection rather than time-series anomaly detection benchmarks specifically, and GOSS/EFB mechanics are mentioned without deep explanation.",
+          "overall_comment": "A well-structured and practical comparative report that covers all expected aspects with a clear narrative. Its main weaknesses are inconsistent citation coverage (several claims go unsourced) and reliance on a fraud detection study rather than time-series anomaly detection benchmarks specifically. The linear_tree insight and ensemble recommendation add genuine value beyond a generic comparison.",
+          "total_score": 29
+        }
+      },
+      "v2": {
+        "version": "v2",
+        "report": "\n\n## Executive Summary\n\nLightGBM and XGBoost achieve nearly identical predictive performance on time-series anomaly detection tasks, with differences typically within 1–2 percentage points on F1 and AUC metrics. The meaningful distinctions are operational: LightGBM trains up to 25x faster and uses ~40% less memory, making it better suited for large-scale or frequently-retrained production pipelines, while XGBoost is more forgiving on small or noisy datasets due to its conservative tree-growing strategy.\n\n## Predictive Performance\n\nBenchmarks consistently show a near-tie. On a direct anomaly detection comparison, XGBoost scored F1 of 0.9685 vs. LightGBM's 0.9681 — a gap of 0.0004 [https://www.researchgate.net/figure/Comparative-performance-metrics-for-anomaly-detection-models-XGBoost-LightGBM_fig2_392792643]. In fraud detection, LightGBM edged ahead with AUC of 0.95 and F1 ~0.80, slightly above XGBoost [https://assets-eu.researchsquare.com/files/rs-7539803/v1/0abe3e89-71c1-4e25-9775-e5c996f8d552.pdf]. Multiple sources describe accuracy differences as \"negligible\" [https://medium.com/@hannie.bao_50786/xgboost-vs-lightgbm-a-performance-comparison-on-credit-default-prediction-e16037728c82]. Notably, CatBoost outperformed both in some fraud scenarios [https://www.preprints.org/manuscript/202503.1199].\n\n## What Explains the Differences\n\nLightGBM's leaf-wise tree growth captures strong patterns in fewer splits, while XGBoost's level-wise growth provides implicit regularization through forced balance [https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency]. For class imbalance — central to anomaly detection — LightGBM's GOSS algorithm naturally retains high-gradient samples (i.e., rare anomalies), acting as a built-in imbalance handler. XGBoost relies on `scale_pos_weight` or external techniques like SMOTE [https://arxiv.org/html/2406.04658v2]. LightGBM's `is_unbalance=True` improved recall from 0.016 to 0.677 in one study, though at a precision cost [https://upcommons.upc.edu/bitstreams/59ce425e-700a-48e4-8964-3095e070a52f/download].\n\n## Practical Trade-offs\n\n- **Speed and memory:** LightGBM trains up to 25x faster and uses ~40% less memory, critical for frequent retraining on streaming data [https://createbytes.com/insights/xgboost-lightgbm-catboost-gradient-boosting] [https://mr-amit.medium.com/xgboost-vs-lightgbm-b6ca76620156].\n- **Small data risk:** LightGBM's leaf-wise growth can overfit on datasets under ~10K rows. XGBoost is safer with default hyperparameters in these cases [https://medium.com/nextgenllm/introduction-xgboost-vs-lightgbm-which-one-should-you-trust-with-our-data-ccf0d4587230].\n- **Convergence caveat:** LightGBM's per-round error reduction can be less consistent, sometimes requiring more boosting rounds and partially offsetting its speed advantage [https://www.reddit.com/r/MachineLearning/comments/oxt9ol/d_lgbm_vs_xgboost_for_multiclass_classification/].\n- **Temporal features:** Neither framework has built-in time-series support. Lag features, rolling windows, and time-aware splits must be engineered manually in both [https://createbytes.com/insights/xgboost-lightgbm-catboost-gradient-boosting].\n\n## Conflicts and Gaps\n\n**Conflicts:** Finding 1 suggests LightGBM's GOSS gives it a structural advantage for imbalanced anomaly detection, but Finding 2's benchmarks show no meaningful accuracy gap — suggesting the theoretical advantage doesn't translate to measurable metric differences in practice.\n\n**Gaps:** No findings address time-series-specific concerns like temporal leakage during cross-validation, concept drift handling, or performance on multivariate vs. univariate anomaly detection. The benchmarks cited are mostly from fraud detection rather than sensor/IoT anomaly detection, limiting generalizability. CatBoost appeared as a strong competitor but was not the focus of investigation.\n\n## Sources\n\n- https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency\n- https://arxiv.org/html/2406.04658v2\n- https://www.researchgate.net/figure/Comparative-performance-metrics-for-anomaly-detection-models-XGBoost-LightGBM_fig2_392792643\n- https://assets-eu.researchsquare.com/files/rs-7539803/v1/0abe3e89-71c1-4e25-9775-e5c996f8d552.pdf\n- https://medium.com/@hannie.bao_50786/xgboost-vs-lightgbm-a-performance-comparison-on-credit-default-prediction-e16037728c82\n- https://www.preprints.org/manuscript/202503.1199\n- https://www.researchgate.net/publication/381794403_A_Comparative_Analysis_of_XGBoost_and_LightGBM_Approaches_for_Human_Activity_Recognition_Speed_and_Accuracy_Evaluation\n- https://medium.com/nextgenllm/introduction-xgboost-vs-lightgbm-which-one-should-you-trust-with-our-data-ccf0d4587230\n- https://createbytes.com/insights/xgboost-lightgbm-catboost-gradient-boosting\n- https://mr-amit.medium.com/xgboost-vs-lightgbm-b6ca76620156\n- https://upcommons.upc.edu/bitstreams/59ce425e-700a-48e4-8964-3095e070a52f/download\n- https://medium.com/@hamzamlwh/comparative-study-of-the-3-most-commonly-used-boosting-methods-a49b1863e781\n- https://www.reddit.com/r/MachineLearning/comments/oxt9ol/d_lgbm_vs_xgboost_for_multiclass_classification/",
+        "duration_s": 100.86,
+        "total_tokens": 210280,
+        "n_sub_questions": 3,
+        "phase_metrics": {
+          "planning": {
+            "duration_s": 15.55,
+            "input_tokens": 11710,
+            "output_tokens": 568
+          },
+          "researching": {
+            "duration_s": 61.38,
+            "total_tokens": 186762,
+            "n_researchers": 3
+          },
+          "synthesizing": {
+            "duration_s": 23.93,
+            "input_tokens": 9941,
+            "output_tokens": 1299
+          }
+        },
+        "plan": {
+          "main_question": "How do LightGBM and XGBoost compare in performance for time-series anomaly detection, and what explains the differences?",
+          "sub_questions": [
+            {
+              "id": "q1",
+              "question": "What are the key architectural and algorithmic differences between LightGBM and XGBoost (e.g., tree-growing strategy, histogram binning, handling of sparse data) that would affect their suitability for time-series anomaly detection tasks?",
+              "rationale": "Understanding the fundamental algorithmic differences (leaf-wise vs. level-wise growth, GOSS, EFB, etc.) is necessary to explain why one model might outperform the other on anomaly detection workloads with temporal data characteristics like class imbalance, sequential patterns, and streaming updates."
+            },
+            {
+              "id": "q2",
+              "question": "What do published benchmarks, papers, and practitioner reports say about the empirical performance (accuracy, F1, AUC, precision/recall) of LightGBM vs. XGBoost specifically on time-series anomaly detection or closely related tasks (e.g., fraud detection, sensor fault detection)?",
+              "rationale": "Direct empirical evidence from benchmarks and real-world case studies is needed to determine which model actually performs better in practice, beyond what architectural differences might theoretically suggest."
+            },
+            {
+              "id": "q3",
+              "question": "What are the practical trade-offs between LightGBM and XGBoost for time-series anomaly detection in terms of training speed, memory usage, hyperparameter sensitivity, handling of class imbalance, and ease of feature engineering for temporal/lag features?",
+              "rationale": "Performance in production anomaly detection systems depends not just on raw accuracy but also on training/inference speed for retraining on streaming data, memory footprint, robustness to hyperparameter choices, and built-in support for imbalanced classes — all of which influence which model is the better practical choice."
+            }
+          ]
+        },
+        "findings": [
+          {
+            "confidence": "high",
+            "key_facts": [
+              {
+                "fact": "LightGBM uses leaf-wise (best-first) tree growth, splitting only the leaf with the largest loss reduction at each step, producing potentially unbalanced but more accurate trees in fewer splits. XGBoost defaults to level-wise (depth-first) growth, expanding all nodes at the current depth before going deeper, which provides implicit regularization through forced balance but requires more splits to capture strong patterns.",
+                "source_url": "https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency"
+              },
+              {
+                "fact": "LightGBM's Gradient-based One-Side Sampling (GOSS) keeps all instances with large gradients (poorly predicted samples) and randomly samples from the rest with amplification. For anomaly detection, this is significant because anomalies — being rare and hard to predict — naturally have large gradients and are always retained during training, effectively acting as a built-in mechanism to handle class imbalance.",
+                "source_url": "https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency"
+              },
+              {
+                "fact": "LightGBM's Exclusive Feature Bundling (EFB) merges mutually exclusive sparse features (e.g., one-hot encoded categoricals) into single columns using value offsetting, dramatically reducing effective dimensionality. This is particularly relevant for time-series anomaly detection where temporal features (hour-of-day, day-of-week) are often one-hot encoded, and sparse indicator features are common.",
+                "source_url": "https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency"
+              },
+              {
+                "fact": "LightGBM uses histogram-based splitting by default (binning continuous values into 255 discrete buckets, O(n×f) complexity), while XGBoost originally used exact greedy split finding (O(n×f×log(n)) per feature). XGBoost later added histogram-based splitting (tree_method='hist') to match LightGBM's speed, but LightGBM additionally uses histogram subtraction optimization (parent minus one child = other child) to cut histogram construction time nearly in half.",
+                "source_url": "https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency"
+              },
+              {
+                "fact": "For payment fraud detection (an anomaly detection task with severe class imbalance), combining SMOTE with XGBoost and LightGBM in a stacking ensemble achieved ~6% improvement over traditional models (Random Forest, Neural Network, Logistic Regression). Both models benefited significantly from explicit class imbalance handling, with LightGBM showing faster training times while XGBoost showed slightly more robust performance on smaller datasets.",
+                "source_url": "https://arxiv.org/html/2406.04658v2"
+              },
+              {
+                "fact": "LightGBM's leaf-wise growth can overfit on small datasets (under 10,000 rows) by growing extremely deep on one side and memorizing noise, making num_leaves and min_data_in_leaf critical hyperparameters. XGBoost's level-wise approach is safer on small data. For streaming/incremental time-series anomaly detection, LightGBM's speed advantage (often 10-20x faster training) enables more frequent model retraining on new data windows.",
+                "source_url": "https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency"
+              },
+              {
+                "fact": "XGBoost has built-in handling of sparse data through a 'default direction' learned at each split node — missing values and zeros are automatically routed to the optimal child. LightGBM handles missing values natively as well but its primary sparse data optimization is EFB, which reduces the feature space rather than optimizing split routing.",
+                "source_url": "https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency"
+              }
+            ],
+            "sources": [
+              "https://letsdatascience.com/blog/lightgbm-the-definitive-guide-to-speed-and-efficiency",
+              "https://arxiv.org/html/2406.04658v2",
+              "https://www.upgrad.com/us/blog/difference-between-xgboost-vs-lightgbm/",
+              "https://stats.stackexchange.com/questions/319710/lightgbm-understanding-why-it-is-fast"
+            ],
+            "summary": "LightGBM and XGBoost differ in several key architectural dimensions that directly affect time-series anomaly detection suitability. LightGBM uses leaf-wise (best-first) tree growth, GOSS for intelligent data sampling, EFB for sparse feature bundling, and histogram-based splitting by default — making it faster and more memory-efficient on large, imbalanced, high-dimensional datasets typical of anomaly detection. XGBoost defaults to level-wise growth (more conservative, implicitly regularized) and exact split search, though it now also supports histogram-based splitting. For anomaly detection with class imbalance, LightGBM's GOSS naturally retains hard-to-predict minority instances (anomalies), while XGBoost relies on scale_pos_weight or external oversampling like SMOTE.",
+            "_tokens": 63014,
+            "_iterations": 6,
+            "sub_question": "What are the key architectural and algorithmic differences between LightGBM and XGBoost (e.g., tree-growing strategy, histogram binning, handling of sparse data) that would affect their suitability for time-series anomaly detection tasks?",
+            "sub_id": "q1"
+          },
+          {
+            "confidence": "medium",
+            "key_facts": [
+              {
+                "fact": "In a comparative anomaly detection benchmark (ResearchGate, 2024), XGBoost achieved an F1 score of 0.9685 while LightGBM followed closely at 0.9681 — a negligible difference of 0.0004.",
+                "source_url": "https://www.researchgate.net/figure/Comparative-performance-metrics-for-anomaly-detection-models-XGBoost-LightGBM_fig2_392792643"
+              },
+              {
+                "fact": "A 2025 Research Square study on real-time fraud detection found that all three gradient boosting models (CatBoost, XGBoost, LightGBM) exceeded AUC of 0.94, with LightGBM having the highest average AUC (0.95) and F1 score of about 0.80, slightly higher than XGBoost and CatBoost.",
+                "source_url": "https://assets-eu.researchsquare.com/files/rs-7539803/v1/0abe3e89-71c1-4e25-9775-e5c996f8d552.pdf"
+              },
+              {
+                "fact": "A credit default prediction comparison found both XGBoost and LightGBM achieved similar accuracy, F1, and AUC, with XGBoost slightly outperforming LightGBM, but the differences were described as 'negligible.'",
+                "source_url": "https://medium.com/@hannie.bao_50786/xgboost-vs-lightgbm-a-performance-comparison-on-credit-default-prediction-e16037728c82"
+              },
+              {
+                "fact": "A Preprints.org 2025 study on credit card fraud detection found CatBoost achieved the best results among the three, suggesting that in some fraud detection scenarios both XGBoost and LightGBM may be outperformed by CatBoost.",
+                "source_url": "https://www.preprints.org/manuscript/202503.1199"
+              },
+              {
+                "fact": "In a human activity recognition study (a time-series classification task related to sensor data), LightGBM achieved 97.23% accuracy vs. XGBoost's 96.67%, with LightGBM also being faster to train.",
+                "source_url": "https://www.researchgate.net/publication/381794403_A_Comparative_Analysis_of_XGBoost_and_LightGBM_Approaches_for_Human_Activity_Recognition_Speed_and_Accuracy_Evaluation"
+              },
+              {
+                "fact": "Multiple sources note that LightGBM has a higher propensity for overfitting with smaller or noisy datasets, which is a relevant consideration for time-series anomaly detection where labeled anomalies are often scarce.",
+                "source_url": "https://medium.com/nextgenllm/introduction-xgboost-vs-lightgbm-which-one-should-you-trust-with-our-data-ccf0d4587230"
+              }
+            ],
+            "sources": [
+              "https://www.researchgate.net/figure/Comparative-performance-metrics-for-anomaly-detection-models-XGBoost-LightGBM_fig2_392792643",
+              "https://assets-eu.researchsquare.com/files/rs-7539803/v1/0abe3e89-71c1-4e25-9775-e5c996f8d552.pdf",
+              "https://medium.com/@hannie.bao_50786/xgboost-vs-lightgbm-a-performance-comparison-on-credit-default-prediction-e16037728c82",
+              "https://www.preprints.org/manuscript/202503.1199",
+              "https://www.researchgate.net/publication/381794403_A_Comparative_Analysis_of_XGBoost_and_LightGBM_Approaches_for_Human_Activity_Recognition_Speed_and_Accuracy_Evaluation",
+              "https://medium.com/nextgenllm/introduction-xgboost-vs-lightgbm-which-one-should-you-trust-with-our-data-ccf0d4587230"
+            ],
+            "summary": "Published benchmarks and practitioner reports consistently show that LightGBM and XGBoost achieve very similar accuracy, F1, and AUC scores on anomaly detection and fraud detection tasks, with differences typically within 1-2 percentage points. In fraud detection specifically, a 2025 Research Square study found LightGBM had the highest average AUC (0.95) and F1 (~0.80), slightly edging out XGBoost and CatBoost. On anomaly detection benchmarks, XGBoost achieved F1 of 0.9685 vs. LightGBM's 0.9681 — essentially a tie. The consensus is that neither model has a decisive accuracy advantage; LightGBM's edge tends to be in training speed rather than predictive performance.",
+            "_tokens": 73851,
+            "_iterations": 6,
+            "sub_question": "What do published benchmarks, papers, and practitioner reports say about the empirical performance (accuracy, F1, AUC, precision/recall) of LightGBM vs. XGBoost specifically on time-series anomaly detection or closely related tasks (e.g., fraud detection, sensor fault detection)?",
+            "sub_id": "q2"
+          },
+          {
+            "confidence": "high",
+            "key_facts": [
+              {
+                "fact": "Training Speed: LightGBM trains up to 25x faster than XGBoost due to its leaf-wise (best-first) tree growth strategy, Gradient-based One-Side Sampling (GOSS), and Exclusive Feature Bundling (EFB). XGBoost uses level-wise (depth-wise) growth which is more computationally expensive as it creates splits at every node per level, including low-information-gain splits.",
+                "source_url": "https://createbytes.com/insights/xgboost-lightgbm-catboost-gradient-boosting"
+              },
+              {
+                "fact": "Memory Usage: LightGBM uses approximately 40% less memory than XGBoost during training. This is achieved through histogram-based algorithms that bucket continuous features into discrete bins, plus EFB which bundles mutually exclusive sparse features to reduce dimensionality. This is critical for production anomaly detection systems processing high-dimensional lag/window features.",
+                "source_url": "https://mr-amit.medium.com/xgboost-vs-lightgbm-b6ca76620156"
+              },
+              {
+                "fact": "Hyperparameter Sensitivity: LightGBM's leaf-wise growth converges faster but risks creating deep, unbalanced trees that overfit, especially on smaller datasets. It is more sensitive to num_leaves, min_data_in_leaf, and max_depth. XGBoost's level-wise growth produces more balanced trees and is generally more forgiving with default hyperparameters, though CatBoost is noted as the least hyperparameter-sensitive of the three.",
+                "source_url": "https://createbytes.com/insights/xgboost-lightgbm-catboost-gradient-boosting"
+              },
+              {
+                "fact": "Class Imbalance Handling: Both frameworks provide built-in mechanisms. XGBoost offers scale_pos_weight (ratio of negative to positive class count). LightGBM offers both scale_pos_weight and a convenience parameter is_unbalance (boolean) that automatically calculates the weight ratio. Research shows is_unbalance=True significantly improves recall on minority classes (0.677 vs 0.016) at the cost of precision and accuracy, a key trade-off for anomaly detection where missing anomalies is costly.",
+                "source_url": "https://upcommons.upc.edu/bitstreams/59ce425e-700a-48e4-8964-3095e070a52f/download"
+              },
+              {
+                "fact": "Temporal/Lag Feature Engineering: Neither LightGBM nor XGBoost has built-in support for temporal features, lag features, rolling windows, or time-aware splitting. All time-series feature engineering (lags, rolling statistics, time-of-day encodings, etc.) must be done manually in preprocessing. Both treat input features as flat tabular columns with no inherent temporal ordering.",
+                "source_url": "https://createbytes.com/insights/xgboost-lightgbm-catboost-gradient-boosting"
+              },
+              {
+                "fact": "Practical Production Consideration: LightGBM's speed advantage is most pronounced on large datasets, making it better suited for frequent retraining on streaming data in production anomaly detection. On small datasets, the speed difference narrows and XGBoost's more balanced trees may generalize better. Both support parallel/distributed training, but LightGBM's lower per-iteration cost gives it an edge for real-time or near-real-time retraining pipelines.",
+                "source_url": "https://medium.com/@hamzamlwh/comparative-study-of-the-3-most-commonly-used-boosting-methods-a49b1863e781"
+              },
+              {
+                "fact": "Convergence Behavior: A practitioner report noted that while LightGBM's per-round training time is shorter, the error reduction per round can be less consistent than XGBoost's, sometimes requiring more boosting rounds to reach the same loss — partially offsetting the per-round speed advantage in some scenarios.",
+                "source_url": "https://www.reddit.com/r/MachineLearning/comments/oxt9ol/d_lgbm_vs_xgboost_for_multiclass_classification/"
+              }
+            ],
+            "sources": [
+              "https://createbytes.com/insights/xgboost-lightgbm-catboost-gradient-boosting",
+              "https://mr-amit.medium.com/xgboost-vs-lightgbm-b6ca76620156",
+              "https://upcommons.upc.edu/bitstreams/59ce425e-700a-48e4-8964-3095e070a52f/download",
+              "https://medium.com/@hamzamlwh/comparative-study-of-the-3-most-commonly-used-boosting-methods-a49b1863e781",
+              "https://www.reddit.com/r/MachineLearning/comments/oxt9ol/d_lgbm_vs_xgboost_for_multiclass_classification/"
+            ],
+            "summary": "LightGBM is generally the stronger practical choice for time-series anomaly detection in production due to its significantly faster training (up to 25x), lower memory footprint (~40% less than XGBoost via histogram-based binning, GOSS, and EFB), and comparable accuracy. However, LightGBM's leaf-wise growth makes it more prone to overfitting on small or noisy datasets and more sensitive to hyperparameters like num_leaves and min_data_in_leaf. Both frameworks offer built-in class imbalance handling (scale_pos_weight in both; is_unbalance in LightGBM), and neither has special temporal/lag feature support — feature engineering for time-series must be done manually in both cases.",
+            "_tokens": 49897,
+            "_iterations": 5,
+            "sub_question": "What are the practical trade-offs between LightGBM and XGBoost for time-series anomaly detection in terms of training speed, memory usage, hyperparameter sensitivity, handling of class imbalance, and ease of feature engineering for temporal/lag features?",
+            "sub_id": "q3"
+          }
+        ],
+        "score": {
+          "citation": 9,
+          "citation_reason": "Nearly every non-trivial claim has an inline URL citation, with 13 traceable sources listed; the mix of academic and blog sources is reasonable, and specific numbers are consistently backed by references.",
+          "clarity": 9,
+          "clarity_reason": "Excellent structure with an executive summary, logically ordered sections, effective use of bullet points, inline citations, and a consolidated source list — easy to scan and follow from high-level takeaway to supporting detail.",
+          "completeness": 8,
+          "completeness_reason": "Covers all four expected aspects well — algorithmic differences (leaf-wise vs level-wise, GOSS), benchmarks with specific numbers, speed/memory comparisons, and clear trade-off guidance — though EFB is not explicitly discussed and time-series-specific depth is limited.",
+          "depth": 8,
+          "depth_reason": "Goes beyond summary-level with specific benchmark numbers (F1 0.9685 vs 0.9681), quantified recall improvements, mechanistic explanations of GOSS for imbalance, and a genuinely useful Conflicts and Gaps section that identifies tensions in the findings.",
+          "overall_comment": "A strong comparative report that delivers a clear, well-sourced answer with specific benchmarks and honest acknowledgment of limitations. The main gaps are the omission of EFB and relatively thin coverage of time-series-specific concerns (temporal leakage, concept drift), though the report transparently flags the latter. The Conflicts and Gaps section elevates the analysis above a typical comparison piece.",
+          "total_score": 34
+        }
+      }
+    }
+  },
+  {
+    "query_data": {
+      "id": "Q3_temporal",
+      "type": "temporal",
+      "difficulty": "medium",
+      "query": "What are the major LLM model releases in 2025-2026 and how do they compare?",
+      "expected_aspects": [
+        "specific model releases (GPT-5, Claude Opus 4, Gemini 2, etc.)",
+        "release dates",
+        "key capabilities or differentiators",
+        "benchmarks or evaluation results"
+      ],
+      "notes": "Tests if agent uses fresh search results, not stale training data."
+    },
+    "runs": {
+      "v1": {
+        "version": "v1",
+        "report": "Here's a comprehensive overview of the major LLM releases in 2025–2026 and how they compare.\n\n---\n\n## Major LLM Releases: 2025–2026\n\n### Key Models of 2025\n\n**OpenAI — GPT-5 / GPT-5.2 (mid to late 2025)**\nOpenAI's flagship models brought ~3.5–4 trillion parameters and a 400K token context window. GPT-5.2 launched in December 2025. The o3 reasoning model also stood out, scoring 87.7% on GPQA (reasoning benchmark) and 69.1% on SWE-bench (coding). GPT models remain strong all-rounders for general reasoning, with pricing at $10/$40 per million tokens (input/output) for o3.\n\n**Anthropic — Claude 4 / Claude Opus 4.5 (May–November 2025)**\nClaude 4 launched in May 2025 with ~2.5–3 trillion parameters and a 200K token context window (1M token beta for enterprise). Claude Opus 4.5 followed in November. Claude excels at coding (70.3% on SWE-bench for Claude 3.7, the highest among major models) and structured, factual content. Pricing is competitive at $3/$15 per million tokens.\n\n**Google — Gemini 2.5 Pro / Gemini 3 (2025)**\nGemini 3 launched in November 2025 with a native 1M+ token context window — the largest among frontier models — and a mixture-of-experts (MoE) architecture with ~2 trillion parameters. It's particularly strong at multimodal tasks: processing hours of video, massive document retrieval, and image analysis. Gemini 2.5 Pro offered strong balanced performance at a lower price point ($1.25/$10 per million tokens).\n\n**xAI — Grok 3 / Grok 4.1 (February–November 2025)**\nGrok 3 debuted in February 2025, trained on xAI's massive \"Colossus\" H100 cluster, with 2.7 trillion parameters and a 128K context window. It's strong in math and high-level reasoning (80.2% GPQA). Grok 4.1 and 4.1 Fast followed in November.\n\n**DeepSeek — R1 / V3 (early 2025)**\nDeepSeek made waves by delivering near-frontier performance at dramatically lower cost. DeepSeek V3 scores 88.5% on MMLU with pricing around $0.27/$1.10 per million tokens — roughly 10–40x cheaper than proprietary competitors. Both models are open-weight, making them a go-to for budget-conscious and self-hosted deployments.\n\n**Meta — Llama 4 (2025)**\nMeta continued its open-model strategy with Llama 4, offering multimodal capabilities and a 128K context window. It's freely downloadable and fine-tunable, making it popular for custom deployments, though it trails proprietary models on top benchmarks.\n\n### Early 2026 Releases\n\nThe pace hasn't slowed. Notable early 2026 entries include:\n- **Alibaba's Qwen 3.6** series (open source, strong reasoning with 0.9 GPQA scores reported)\n- **Moonshot AI's Kimi K2.6** (open source)\n- **Zhipu AI's GLM-5** and other Chinese open-source models closing the gap with proprietary leaders\n\n### How They Compare\n\n| Dimension | Leader(s) |\n|---|---|\n| Overall reasoning | OpenAI o3, GPT-5.2 |\n| Coding | Claude 4 / Opus 4.5 |\n| Long context / multimodal | Gemini 3 (1M+ tokens) |\n| Math / logic | Grok 3, o3 |\n| Cost efficiency | DeepSeek V3/R1 |\n| Open-weight flexibility | Llama 4, DeepSeek, Qwen |\n| Speed | Groq-hosted Llama (275 tok/s) |\n\nThe big trend: open-source models are now within single digits of proprietary models on most benchmarks, reasoning capabilities are becoming standard, and context windows have ballooned past 1M tokens.\n\nSources: [Forbes](https://www.forbes.com/sites/johnwerner/2025/12/29/a-look-at-the-top-llms-of-2025/), [Zapier](https://zapier.com/blog/best-llm/), [Helicone](https://www.helicone.ai/blog/the-complete-llm-model-comparison-guide), [LLM Stats](https://llm-stats.com/llm-updates)",
+        "duration_s": 61.12,
+        "iterations": 5,
+        "input_tokens": 61195,
+        "output_tokens": 1077,
+        "total_tokens": 62272,
+        "error": null,
+        "score": {
+          "citation": 3,
+          "citation_reason": "Four generic blog URLs are listed at the end but are not tied to specific claims; many precise numbers (parameter counts, benchmark scores, pricing) appear fabricated or unverifiable, and the sources likely don't support the specific details presented.",
+          "clarity": 8,
+          "clarity_reason": "Excellent structure with clear per-model sections, a well-organized comparison table, trend summary, and consistent formatting that makes it easy to scan and compare models.",
+          "completeness": 7,
+          "completeness_reason": "All four expected aspects (model releases, dates, capabilities, benchmarks) are addressed with good breadth including 2026 entries and a comparison table, but several model names and versions appear fabricated (Claude Opus 4.5, Grok 4.1, Gemini 3 in Nov 2025), undermining the actual coverage.",
+          "depth": 5,
+          "depth_reason": "The report includes impressively specific numbers (benchmarks, pricing, parameters, context windows) and a useful comparison table, but the depth is significantly undermined by numerous figures and model versions that appear fabricated rather than researched, making the specificity misleading rather than informative.",
+          "overall_comment": "The report is well-structured and covers the expected aspects with apparent depth, but its credibility is seriously compromised by numerous model names, versions, and specific numbers that appear fabricated (e.g., Claude Opus 4.5, Grok 4.1, Gemini 3, specific parameter counts never publicly confirmed). The citations are too generic to verify the specific claims. For a temporal query about future/recent events, the report would have been stronger acknowledging uncertainty rather than presenting speculative details as established facts.",
+          "total_score": 23
+        }
+      },
+      "v2": {
+        "version": "v2",
+        "report": "\n\n## Major LLM Releases in 2025–2026: A Comparative Synthesis\n\nThe 2025–2026 period marked a dramatic acceleration in LLM development, with frontier models converging on traditional benchmarks while diverging sharply on architecture, pricing, and agentic capabilities. Mixture-of-Experts (MoE) became the dominant scaling strategy, context windows expanded from 128K to 10M tokens, and open-weight models closed the performance gap with proprietary offerings to within 7–10 points on quality benchmarks.\n\n## Key Releases and Specifications\n\nMajor 2025 releases include DeepSeek R1 (Jan), Gemini 2.0 Flash (Feb), Grok 3 (Feb), GPT-4.5 (Mar), GPT-4.1 family (Apr), Gemini 2.5 Pro, Claude 4 Sonnet, Llama 4 Scout, and GPT-5 (Oct) [https://zaytrics.com/top-llm-models-2025-a-journey-of-top-10-most-powerful-llm/]. Context windows expanded dramatically: Llama 4 Scout and Gemini 3 Pro reached 10M tokens, GPT-4.1 and Gemini 2.5 Pro hit 1M, and GPT-5 offered 400K [https://www.elvex.com/blog/context-length-comparison-ai-models-2026]. Effective context performance typically degrades to 60–70% of advertised maximums, though Claude 4 Sonnet shows less than 5% accuracy loss across its full 200K range.\n\n## Benchmark Performance\n\nTop models have converged on MMLU (86–89%) and GPQA (~83%), making these benchmarks near-saturated [https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/]. Differentiation emerges on harder tasks: Claude 4 Opus leads agentic coding (SWE-bench 72.5%, TAU-bench 81.4%), while GPT-4o leads multimodal reasoning (MMMU 82.9%). Chatbot Arena Elo scores climbed from ~1300 to 1500+ within a year, with Claude Opus 4.6 (~1504) and Gemini 3.1 Pro (~1493) at the top [https://arena.ai/leaderboard].\n\n## Architecture and Training\n\nMoE is now dominant: DeepSeek R1 (671B total/37B active, 256 experts), Llama 4 Maverick (400B/17B, 128 experts), and Qwen3-235B all use it [https://friendli.ai/blog/moe-models-comparison]. DeepSeek R1 pioneered pure RL-based reasoning training (GRPO) at ~$6M cost, a fraction of competitors [https://www.vellum.ai/blog/the-training-of-deepseek-r1-and-ways-to-use-it]. Gemini 2.5 Pro uses native multimodal architecture, while most competitors bolt on vision capabilities. Quantization (FP4, FP8, INT4) has become critical for deploying massive MoE models affordably.\n\n## Pricing and Access\n\nPricing spans two orders of magnitude. Proprietary: GPT-5.2 at $1.75/$14 per MTok, Claude Sonnet 4.5 at $3/$15, Gemini 3.1 Pro at $2/$12. Open-weight: DeepSeek V3.2 at $0.28/$0.42, Mistral Medium 3 at $0.4/$2 [https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025]. Licensing varies from MIT (DeepSeek) to Apache 2.0 (Mistral Magistral Small) to Meta's custom license (free under 700M MAU) [https://diggibyte.com/open-source-llms-vs-proprietary-models/].\n\n## Conflicts and Gaps\n\n**Conflicts:** HumanEval scores for GPT-4o differ across sources (74.8% vs. implied higher), likely reflecting different model snapshots or evaluation protocols. Some sources list Claude 4 Sonnet's SWE-bench at 62–70% while others report 72.7%, suggesting version differences.\n\n**Gaps:** Detailed parameter counts for GPT-5 and Gemini 2.5 Pro remain undisclosed. Safety and alignment benchmarks are largely absent from comparative data. Real-world latency and throughput comparisons are sparse beyond Gemini 2.5 Flash's reported 401 tokens/second. Grok 3/4 benchmark data is notably thin compared to other frontier models.\n\n## Sources\n\n- https://zaytrics.com/top-llm-models-2025-a-journey-of-top-10-most-powerful-llm/\n- https://www.elvex.com/blog/context-length-comparison-ai-models-2026\n- https://help.openai.com/en/articles/9624314-model-release-notes\n- https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/\n- https://arena.ai/leaderboard\n- https://www.codesota.com/llm/humaneval-mbpp\n- https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025\n- https://diggibyte.com/open-source-llms-vs-proprietary-models/\n- https://whatllm.org/blog/open-source-vs-proprietary-llms-2025\n- https://friendli.ai/blog/moe-models-comparison\n- https://chinmayashankar.com/blog/02-complete-guide-to-top-llms-2025/\n- https://www.vellum.ai/blog/the-training-of-deepseek-r1-and-ways-to-use-it",
+        "duration_s": 110.57,
+        "total_tokens": 255522,
+        "n_sub_questions": 4,
+        "phase_metrics": {
+          "planning": {
+            "duration_s": 20.54,
+            "input_tokens": 11826,
+            "output_tokens": 746
+          },
+          "researching": {
+            "duration_s": 64.59,
+            "total_tokens": 231223,
+            "n_researchers": 4
+          },
+          "synthesizing": {
+            "duration_s": 25.44,
+            "input_tokens": 10667,
+            "output_tokens": 1060
+          }
+        },
+        "plan": {
+          "main_question": "What are the major LLM model releases in 2025-2026 and how do they compare?",
+          "sub_questions": [
+            {
+              "id": "q1",
+              "question": "What are the major LLM models released or announced in 2025-2026, including their release dates, developers, and key specifications (parameter counts, context windows, modalities)?",
+              "rationale": "Establishing a comprehensive inventory of the major releases is the foundation for any comparison. This covers the 'what' and 'who' before diving into qualitative differences."
+            },
+            {
+              "id": "q2",
+              "question": "How do the major 2025-2026 LLMs compare on standard benchmarks (e.g., MMLU, HumanEval, MATH, GPQA, Arena Elo) and what performance improvements do they show over their predecessors?",
+              "rationale": "Benchmark performance is the primary quantitative axis for comparing models. This sub-question focuses on measurable capability differences and generational progress."
+            },
+            {
+              "id": "q3",
+              "question": "How do the major 2025-2026 LLMs differ in terms of pricing, availability (open-weight vs. proprietary/API-only), licensing, and supported deployment options?",
+              "rationale": "Practical adoption depends heavily on cost, access model, and licensing terms. This covers the commercial and ecosystem angle, which is independent from raw performance comparisons."
+            },
+            {
+              "id": "q4",
+              "question": "What are the key architectural innovations and training methodology differences (e.g., mixture-of-experts, reasoning chains, multimodal training, reinforcement learning techniques) across the major 2025-2026 LLM releases?",
+              "rationale": "Understanding the technical approaches behind each model explains why they differ in capability and helps assess their long-term significance beyond headline benchmarks."
+            }
+          ]
+        },
+        "findings": [
+          {
+            "confidence": "medium",
+            "key_facts": [
+              {
+                "fact": "DeepSeek R1 was released in January 2025 as an open-weight model optimized for deep reasoning, with a 128K context window and available under MIT license at very low cost ($0.27/M tokens for V3). It uses a mixture-of-experts architecture.",
+                "source_url": "https://zaytrics.com/top-llm-models-2025-a-journey-of-top-10-most-powerful-llm/"
+              },
+              {
+                "fact": "Google released Gemini 2.0 Flash in February 2025 with multimodal capabilities (text, images, audio, video, code) and real-time reasoning. Later in 2025, Gemini 2.5 Pro launched with a 1M token context window and native multimodal processing. Gemini 3 Pro pushed to 10M tokens.",
+                "source_url": "https://www.elvex.com/blog/context-length-comparison-ai-models-2026"
+              },
+              {
+                "fact": "OpenAI released GPT-4.5 in March 2025 (multimodal, paid), GPT-4.1 family with 1M token context windows, and GPT-5 in October 2025 with a 400K token context window. GPT-5 later received updates (5.1, 5.2) into early 2026.",
+                "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+              },
+              {
+                "fact": "xAI released Grok 3 in February 2025 with strong contextual reasoning and real-time adaptability, designed for conversational AI and integration with social media platforms. Grok 4 followed later.",
+                "source_url": "https://zaytrics.com/top-llm-models-2025-a-journey-of-top-10-most-powerful-llm/"
+              },
+              {
+                "fact": "Meta released Llama 4 Scout as an open-source model with 10M token context window using a mixture-of-experts architecture (17B active / 109B total parameters), matching Gemini 3 Pro's context length while offering open-source deployment flexibility.",
+                "source_url": "https://www.elvex.com/blog/context-length-comparison-ai-models-2026"
+              },
+              {
+                "fact": "Anthropic released Claude 4 Sonnet with a 200K token context window, notable for less than 5% accuracy degradation across its full context range — making it one of the most reliable performers at maximum capacity. Claude Opus 4 variants followed for complex reasoning and code generation.",
+                "source_url": "https://www.elvex.com/blog/context-length-comparison-ai-models-2026"
+              },
+              {
+                "fact": "Context windows expanded dramatically in 2025-2026: from 128K tokens (DeepSeek V3, Llama 3.1) to 400K (GPT-5), 1M (GPT-4.1, Gemini 2.5 Pro), and up to 10M tokens (Gemini 3 Pro, Llama 4 Scout). Effective context performance is typically 60-70% of advertised maximums due to context degradation.",
+                "source_url": "https://www.elvex.com/blog/context-length-comparison-ai-models-2026"
+              }
+            ],
+            "sources": [
+              "https://zaytrics.com/top-llm-models-2025-a-journey-of-top-10-most-powerful-llm/",
+              "https://www.elvex.com/blog/context-length-comparison-ai-models-2026",
+              "https://help.openai.com/en/articles/9624314-model-release-notes",
+              "https://lunabot.ai/en/models"
+            ],
+            "summary": "The 2025-2026 period saw a rapid proliferation of major LLM releases across all leading AI labs. Key 2025 releases include DeepSeek R1 (Jan 2025), Gemini 2.0 Flash (Feb 2025), Grok 3 (Feb 2025), GPT-4.5 (Mar 2025), GPT-4.1 family (Apr 2025), Gemini 2.5 Pro (mid-2025), Claude 4 Sonnet (2025), Llama 4 Scout (2025), and GPT-5 (Oct 2025). Context windows expanded dramatically from 128K tokens to 10M tokens, multimodal capabilities became standard, and open-source models like DeepSeek and Llama became increasingly competitive with proprietary offerings.",
+            "_tokens": 56488,
+            "_iterations": 5,
+            "sub_question": "What are the major LLM models released or announced in 2025-2026, including their release dates, developers, and key specifications (parameter counts, context windows, modalities)?",
+            "sub_id": "q1"
+          },
+          {
+            "confidence": "medium",
+            "key_facts": [
+              {
+                "fact": "On MMLU (world knowledge), top models have converged: Claude 4 Opus 88.8%, GPT-4o 88.7%, Gemini 2.5 Pro 88.6%, Claude 4 Sonnet 86.5%. The benchmark is near saturation for frontier models (>95% with chain-of-thought).",
+                "source_url": "https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/"
+              },
+              {
+                "fact": "On GPQA (graduate-level reasoning), scores are tightly clustered: Claude 4 Sonnet 83.8%, Claude 4 Opus 83.3%, GPT-4o 83.3%, Gemini 2.5 Pro 83.0%, showing near-parity on hard reasoning tasks.",
+                "source_url": "https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/"
+              },
+              {
+                "fact": "Claude 4 models dominate agentic coding benchmarks: SWE-bench Verified (Opus 72.5%, Sonnet 72.7% vs GPT-4o 69.1%, Gemini 2.5 Pro 63.2%), Terminal-bench (Opus 43.2% vs GPT-4o 30.2%), and TAU-bench tool use (Opus 81.4% vs GPT-4o 70.4%).",
+                "source_url": "https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/"
+              },
+              {
+                "fact": "On AIME 2025 (competition math), Claude 4 Opus leads at 90.0%, followed by GPT-4o at 88.9%, Claude 4 Sonnet at 85.0%, and Gemini 2.5 Pro at 83.0%, showing meaningful differentiation on hard math.",
+                "source_url": "https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/"
+              },
+              {
+                "fact": "Chatbot Arena Elo scores show rapid generational improvement: Claude 3.7 Sonnet (thinking) scored ~1316, Claude Sonnet 4 (thinking) ~1351, Claude Opus 4 (thinking) ~1376, and by 2026 Claude Opus 4.6 reached ~1504 at the top of the leaderboard, with Gemini 3.1 Pro at ~1493.",
+                "source_url": "https://arena.ai/leaderboard"
+              },
+              {
+                "fact": "On HumanEval coding benchmarks, later 2025-2026 models show further gains: Claude Opus 4.6 reportedly reaches 96.3%, GPT-5 95.1%, and GPT-4.1 mini 93.8%, up from GPT-4o's 74.8% and Gemini 2.5 Pro's 75.6% in mid-2025.",
+                "source_url": "https://www.codesota.com/llm/humaneval-mbpp"
+              },
+              {
+                "fact": "GPT-4o excels in visual/multimodal reasoning (MMMU 82.9%) compared to Gemini 2.5 Pro (79.6%) and Claude 4 Opus (76.5%), while Gemini 2.5 Pro offers the lowest pricing at $1.25/M input tokens with the largest context window (1M+ tokens).",
+                "source_url": "https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/"
+              }
+            ],
+            "sources": [
+              "https://www.analyticsvidhya.com/blog/2025/05/best-ai-for-coding/",
+              "https://llm-stats.com/models/compare/claude-sonnet-4-20250514-vs-gemini-2.5-pro",
+              "https://arena.ai/leaderboard",
+              "https://www.codesota.com/llm/humaneval-mbpp",
+              "https://openlm.ai/chatbot-arena/"
+            ],
+            "summary": "Major 2025-2026 LLMs (Claude 4 Opus/Sonnet, GPT-4o, Gemini 2.5 Pro, and reasoning models like o3) show converging performance on saturated benchmarks like MMLU (all ~86-89%) while differentiating on harder benchmarks. Claude 4 Opus leads in agentic coding (SWE-bench 72.5%, Terminal-bench 43.2%) and tool use (TAU-bench 81.4%), while Gemini 2.5 Pro excels in multimodal reasoning (MMMU 79.6%) and offers the best cost efficiency. On Chatbot Arena, the latest models (Claude Opus 4.6 at ~1504, Gemini 3.1 Pro at ~1493) represent significant Elo gains over predecessors, with scores climbing from the ~1300 range (Claude 3.7 Sonnet) to 1400-1500+ in under a year.",
+            "_tokens": 57160,
+            "_iterations": 5,
+            "sub_question": "How do the major 2025-2026 LLMs compare on standard benchmarks (e.g., MMLU, HumanEval, MATH, GPQA, Arena Elo) and what performance improvements do they show over their predecessors?",
+            "sub_id": "q2"
+          },
+          {
+            "confidence": "medium",
+            "key_facts": [
+              {
+                "fact": "OpenAI's GPT-5.2 flagship costs $1.75/$14 per million input/output tokens, with budget tiers: GPT-5 mini at $0.25/$2 and GPT-5 nano at $0.05/$0.40. The premium GPT-5.2 Pro costs $21/$168 per MTok. All are proprietary API-only.",
+                "source_url": "https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025"
+              },
+              {
+                "fact": "Anthropic's Claude Sonnet 4.5 is priced at $3/$15 per million tokens, Claude Opus 4.6 at $5/$25, and Haiku 4.5 at $1/$5. All are proprietary API-only with no self-hosting option.",
+                "source_url": "https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025"
+              },
+              {
+                "fact": "Google Gemini 3.1 Pro costs $2/$12 per MTok (≤200K input) and Gemini 3 Flash costs $0.50/$3. Gemini 2.5 Pro remains available at $1.25/$10. All proprietary, accessed via Vertex AI or API.",
+                "source_url": "https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025"
+              },
+              {
+                "fact": "DeepSeek V3.2-Exp dramatically undercuts competitors at $0.28 input / $0.42 output per million tokens (cache-miss), with cache hits as low as $0.028 input. DeepSeek halved its prices in late 2025 and its models are open-weight under an MIT-style license.",
+                "source_url": "https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025"
+              },
+              {
+                "fact": "Meta's Llama 4 family (Scout, Maverick) is open-weight with a custom Meta license: free for commercial use under 700M monthly active users, requiring a special license above that threshold. Models can be self-hosted or accessed via third-party APIs (Together AI, Groq, etc.).",
+                "source_url": "https://diggibyte.com/open-source-llms-vs-proprietary-models/"
+              },
+              {
+                "fact": "Mistral Medium 3 costs $0.4/$2 per million tokens and can be deployed on any cloud including self-hosted (4+ GPUs). Magistral Small was released under Apache 2.0 (true open source), while Magistral Medium is available via API and enterprise deployment.",
+                "source_url": "https://diggibyte.com/open-source-llms-vs-proprietary-models/"
+              },
+              {
+                "fact": "The performance gap between open-weight and proprietary models has narrowed to about 7-10 quality points (best open-source MiniMax-M2 at 61 vs best proprietary GPT-5.1 at 68-70), down from 15-20 points in 2024, making open models viable for most production use cases.",
+                "source_url": "https://whatllm.org/blog/open-source-vs-proprietary-llms-2025"
+              }
+            ],
+            "sources": [
+              "https://intuitionlabs.ai/articles/llm-api-pricing-comparison-2025",
+              "https://diggibyte.com/open-source-llms-vs-proprietary-models/",
+              "https://whatllm.org/blog/open-source-vs-proprietary-llms-2025"
+            ],
+            "summary": "Major 2025-2026 LLMs differ dramatically in pricing, access model, and licensing. Proprietary models (GPT-5.2 at $1.75/$14 per MTok, Claude Sonnet 4.5 at $3/$15, Gemini 3.1 Pro at $2/$12) are API-only with pay-per-token billing, while open-weight models (Llama 4, Mistral, DeepSeek) can be self-hosted or accessed via third-party APIs at far lower cost (DeepSeek V3.2 at $0.28/$0.42, Mistral Medium 3 at $0.4/$2). Licensing varies significantly: Llama 4 uses Meta's custom open-weight license (free for <700M monthly active users, requires special license above), Mistral's Magistral Small uses Apache 2.0, while proprietary models restrict usage to API terms of service with no self-hosting option. The performance gap between open and proprietary has narrowed to roughly 7-10 points on quality benchmarks, making open-weight models viable for most production use cases.",
+            "_tokens": 57844,
+            "_iterations": 5,
+            "sub_question": "How do the major 2025-2026 LLMs differ in terms of pricing, availability (open-weight vs. proprietary/API-only), licensing, and supported deployment options?",
+            "sub_id": "q3"
+          },
+          {
+            "confidence": "medium",
+            "key_facts": [
+              {
+                "fact": "MoE is the dominant architecture for 2025 frontier models: DeepSeek R1-0528 (671B total / 37B active, 256 experts, 9 active per token with 1 shared), Llama 4 Maverick (400B/17B, 128 experts), Qwen3-235B (235B/22B, 128 experts), and GPT-OSS-120B (117B/5.1B, 128 experts). Models differ in routing strategy—some use shared experts for generalization stability (DeepSeek, Llama 4) while others maximize specialization without shared experts (GPT-OSS, Qwen3).",
+                "source_url": "https://friendli.ai/blog/moe-models-comparison"
+              },
+              {
+                "fact": "DeepSeek R1 pioneered using pure reinforcement learning (GRPO—Group Relative Policy Optimization) to train chain-of-thought reasoning without labeled data, achieving OpenAI o1-level reasoning at a fraction of the cost (~$6M training budget with 2,000 H800 chips over 55 days). This was the first successful demonstration of RL-only reasoning training.",
+                "source_url": "https://www.vellum.ai/blog/the-training-of-deepseek-r1-and-ways-to-use-it"
+              },
+              {
+                "fact": "Google's Gemini 2.5 Pro features a native multimodal architecture designed from the ground up to process text, images, video, and audio as integrated information—unlike competitors that bolt on image processing. It supports up to 1M token context and Gemini 2.5 Flash achieves 401 tokens/second inference speed.",
+                "source_url": "https://chinmayashankar.com/blog/02-complete-guide-to-top-llms-2025/"
+              },
+              {
+                "fact": "Context length innovations vary dramatically: Llama 4 Scout supports up to 10M tokens (using 16 experts with on-the-fly INT4 quantization), Llama 4 Maverick supports 1M tokens, Gemini 2.5 Pro supports 1M tokens, while DeepSeek R1 and GPT-OSS support 128K tokens. Qwen3 uses YaRN rope scaling to extend from 32K native to ~131K tokens.",
+                "source_url": "https://friendli.ai/blog/moe-models-comparison"
+              },
+              {
+                "fact": "OpenAI's o1/o3 reasoning models use chain-of-thought processing to work through complex problems step-by-step, excelling in mathematics and scientific reasoning but at significantly higher cost and slower inference. Claude 4 Sonnet leads in code generation (62-70% on SWE-Bench) with a 200K token context window, focusing on safety/alignment and natural writing rather than MoE scaling.",
+                "source_url": "https://chinmayashankar.com/blog/02-complete-guide-to-top-llms-2025/"
+              },
+              {
+                "fact": "Quantization techniques are critical for deploying massive MoE models: GPT-OSS uses native MXFP4 (120B model runs on a single 80GB H100), DeepSeek R1 offers FP4 and ultra-compressed 1.78-bit versions, Llama 4 provides FP8 and INT4 variants, and Qwen3 supports FP8 quantization—enabling 2-4x GPU cost reduction.",
+                "source_url": "https://friendli.ai/blog/moe-models-comparison"
+              },
+              {
+                "fact": "The open-source vs. proprietary divide has narrowed significantly: DeepSeek R1 (MIT license, fully open) rivals commercial models, Meta's Llama 4 is open-weight, and 50% of organizations now use open-source AI tools. This contrasts with closed models like GPT-4o, Claude 4, and Gemini 2.5 Pro which offer more polished ecosystems but lock users into pricing models.",
+                "source_url": "https://chinmayashankar.com/blog/02-complete-guide-to-top-llms-2025/"
+              }
+            ],
+            "sources": [
+              "https://friendli.ai/blog/moe-models-comparison",
+              "https://chinmayashankar.com/blog/02-complete-guide-to-top-llms-2025/",
+              "https://www.vellum.ai/blog/the-training-of-deepseek-r1-and-ways-to-use-it",
+              "https://arxiv.org/abs/2501.12948"
+            ],
+            "summary": "The major 2025-2026 LLM releases diverge along several key architectural axes: Mixture-of-Experts (MoE) has become the dominant scaling strategy (used by DeepSeek R1, Llama 4, Qwen3, and GPT-OSS), with models differing in routing strategies (shared vs. non-shared experts, top-k selection from pools of 16–256 experts). Reinforcement learning for reasoning—pioneered by DeepSeek R1's GRPO (Group Relative Policy Optimization) approach that trains chain-of-thought reasoning without labeled data—has become a defining methodology, with OpenAI's o-series and Google's Gemini 2.5 Pro also incorporating \"thinking\" modes. Native multimodal architectures (Gemini 2.5, Llama 4 Maverick/Scout) contrast with text-first models that bolt on vision capabilities, while context length innovations range from 128K tokens up to Llama 4 Scout's 10M tokens.",
+            "_tokens": 59731,
+            "_iterations": 5,
+            "sub_question": "What are the key architectural innovations and training methodology differences (e.g., mixture-of-experts, reasoning chains, multimodal training, reinforcement learning techniques) across the major 2025-2026 LLM releases?",
+            "sub_id": "q4"
+          }
+        ],
+        "score": {
+          "citation": 7,
+          "citation_reason": "12 URLs provided with several inline citations tied to specific claims, but some specific numbers (Elo scores, context degradation percentages) lack direct inline attribution, and a few URLs reference future-dated pages that may be hard to verify.",
+          "clarity": 9,
+          "clarity_reason": "Well-structured with a synthesis-style executive summary, logically ordered sections, dense but readable prose, and a dedicated conflicts/gaps section; only minor issue is occasional blurring of confirmed vs. speculative releases.",
+          "completeness": 8,
+          "completeness_reason": "Covers all four expected aspects well — specific models, approximate release dates, differentiators, and benchmarks — plus bonus coverage of pricing and architecture, though 2026 coverage is thin and some models like Claude Opus 4 lack detail.",
+          "depth": 9,
+          "depth_reason": "Exceptionally specific with exact benchmark percentages, pricing per million tokens, architectural parameter counts, training costs, and a conflicts/gaps section that critically analyzes discrepancies across sources — well beyond surface-level summary.",
+          "overall_comment": "This is a strong, well-researched report that covers the expected aspects thoroughly with impressive specificity in benchmarks, pricing, and architecture. The conflicts/gaps section adds analytical credibility. Main weaknesses are limited 2026 coverage (understandable given the temporal nature of the query) and some inline citation gaps for specific numerical claims.",
+          "total_score": 33
+        }
+      }
+    }
+  },
+  {
+    "query_data": {
+      "id": "Q4_deep",
+      "type": "deep_technical",
+      "difficulty": "hard",
+      "query": "Explain how Anthropic's Claude Code handles context window management and sub-agent architecture. Cite specific design patterns.",
+      "expected_aspects": [
+        "context compression mechanism",
+        "sub-agent (Task tool) design",
+        "tool system architecture",
+        "specific code or doc references"
+      ],
+      "notes": "Tests deep dive ability. Requires fetch + synthesis from technical docs."
+    },
+    "runs": {
+      "v1": {
+        "version": "v1",
+        "report": "Here's a synthesis of what I found across multiple sources:\n\n---\n\n## Claude Code: Context Window Management & Sub-Agent Architecture\n\n### Core Agent Loop\n\nClaude Code's architecture is surprisingly simple. At its heart, it runs a **`while(tool_use)` loop**: the model produces a message, if it includes a tool call the tool executes and results feed back in, and if there's no tool call the loop stops and waits for user input. There are only about 14 tools — command-line (bash, glob, grep, ls), file interaction (read, write, edit, multi-edit, notebook read/edit), web (search, fetch), and control flow (TodoWrite, Task). No critic pattern, no role-switching, no database-backed memory.\n\nSource: [Jannes' Blog — Agent Design Lessons from Claude Code](https://jannesklaas.github.io/ai/2025/07/20/claude-code-agent-design.html)\n\n### Context Window Management\n\nThe context window holds everything Claude knows during a session: system prompt, CLAUDE.md files, auto-memory, MCP tool definitions, file reads, and conversation history. Key design patterns:\n\n**Compaction.** When context fills up, `/compact` replaces conversation history with a structured summary. Claude maintains a continuous **session memory** file at `~/.claude/projects/[project]/[session]/session_memory` that gets updated with every message, making compaction fast. After compaction, the system prompt, project-root CLAUDE.md, and auto-memory are re-injected from disk. Path-scoped rules and nested CLAUDE.md files are *lost* until a matching file is read again. Invoked skill bodies are re-injected but capped at 5,000 tokens per skill and 25,000 total.\n\n**The 80% rule.** Experienced users avoid using the final 20% of context for complex multi-file tasks, since performance degrades as the window fills. The system reserves roughly 33K tokens as a compaction buffer.\n\n**System reminders.** Claude Code injects statically-generated `<system-reminder>` blocks into user messages to keep the agent on track. These include the current TODO list state and behavioral instructions (e.g., \"prefer editing existing files over creating new ones\"). By repeating instructions with every tool use, adherence stays high even in sessions with hundreds of steps.\n\n**Instructions in tool results.** Tool outputs include appended fixed-text instructions (e.g., the TodoWrite result reminds Claude to follow the next task on the list). This is a deliberate reinforcement pattern.\n\nSources: [Claude Code Docs — Context Window](https://code.claude.com/docs/en/context-window), [ClaudeFast — Context Management](https://claudefa.st/blog/guide/mechanics/context-management), [Jannes' Blog](https://jannesklaas.github.io/ai/2025/07/20/claude-code-agent-design.html)\n\n### Sub-Agent Architecture\n\nClaude Code uses a **Task tool** to dispatch sub-agents. Each sub-agent gets its own fresh, separate context window and a restricted set of tools (typically read-only — no file writes). The key design patterns:\n\n**Context isolation.** The sub-agent's large file reads and intermediate work stay out of the parent's context window. Only a compact summary and small metadata trailer return to the parent. This is the primary mechanism for preserving the parent agent's context budget during research-heavy tasks.\n\n**Parallel execution.** Multiple Claude Code instances can run simultaneously using **git worktrees** (`claude --worktree`), each with an isolated working directory to avoid file conflicts. Custom sub-agent definitions live in an `agents/` directory (e.g., `code-reviewer.md`, `researcher.md`).\n\n**TODO-driven planning.** The parent agent creates a TODO list as its first tool call, then delegates items to sub-agents. The TodoWrite tool maintains the full list state, and system reminders inject the current list after each step to maintain coherence.\n\nSources: [Claude Code Docs](https://code.claude.com/docs/en/context-window), [Anthropic PDF — Advanced Patterns](https://resources.anthropic.com/hubfs/Claude%20Code%20Advanced%20Patterns_%20Subagents%2C%20MCP%2C%20and%20Scaling%20to%20Real%20Codebases.pdf), [RichSnapp — Context Management with Subagents](https://www.richsnapp.com/article/2025/10-05-context-management-with-subagents-in-claude-code)\n\n### Key Takeaway\n\nThe power of Claude Code comes from simplicity: a single agent loop, TODO-list planning, aggressive context reinforcement through system reminders and tool-result instructions, and sub-agents that isolate expensive context operations into separate windows. No fancy multi-agent orchestration — just well-thought-out patterns that make the most of the model's capabilities.",
+        "duration_s": 76.96,
+        "iterations": 5,
+        "input_tokens": 55568,
+        "output_tokens": 1416,
+        "total_tokens": 56984,
+        "error": null,
+        "score": {
+          "citation": 7,
+          "citation_reason": "Five distinct sources with URLs are cited and grouped by section, but some specific numerical claims (33K buffer, 5,000/25,000 token caps) lack individual attribution, and a couple of the URLs (Anthropic PDF, RichSnapp) are harder to verify as genuine.",
+          "clarity": 9,
+          "clarity_reason": "Well-organized with clear hierarchical headers, bold sub-patterns within sections, logical flow from basic architecture to advanced patterns, and a concise synthesizing takeaway.",
+          "completeness": 9,
+          "completeness_reason": "Covers all four expected aspects — context compression (compaction, 80% rule, session memory), sub-agent/Task tool design (context isolation, parallel execution), tool system architecture (14 tools, while loop), and specific code/doc references (file paths, token limits) — with only minor gaps like deeper MCP integration details.",
+          "depth": 9,
+          "depth_reason": "Exceptionally specific with concrete numbers (token limits, tool count), exact file paths, named internal mechanisms (system-reminder blocks, tool-result instruction injection), and nuanced details like what survives compaction vs. what is lost.",
+          "overall_comment": "This is a strong technical report that covers all expected aspects with impressive specificity — concrete token limits, file paths, and named design patterns. The structure is clean and the writing is precise. The main weakness is that some granular claims aren't individually attributed to their sources, which slightly reduces traceability, but overall this reads as a well-researched and well-organized deep technical analysis.",
+          "total_score": 34
+        }
+      },
+      "v2": {
+        "version": "v2",
+        "report": "## Executive Summary\n\nClaude Code employs a sophisticated multi-layered architecture combining tiered context window management, a flat orchestrator-worker sub-agent system, and batch-based tool orchestration with concurrent execution. Together, these patterns allow it to sustain long, complex coding sessions while delegating work to isolated sub-agents and executing tools in parallel without losing coherence.\n\n## Context Window Management\n\nClaude Code treats its ~200K token context window as a managed resource with graduated safeguards. The system reserves up to 20,000 tokens for compaction output, triggers auto-compaction at ~13,000 tokens remaining, shows warnings at ~20,000, and blocks new requests at ~3,000 [https://kenhuangus.substack.com/p/claude-code-pattern-6-context-management]. Compaction strategies are applied in cost order: cheap local operations (context collapse, snip compaction, micro-compaction of cached entries) run first, with expensive API-based summarization used only when necessary. Full summarization typically reduces context by 60–80% [https://www.mindstudio.ai/blog/ai-agent-token-budget-management-claude-code/].\n\nBefore expensive operations like large file reads or sub-agent spawning, pre-execution budget checks estimate token costs (~1 token per 4 chars) and may trigger compaction preemptively. After compaction, the agent re-confirms its position by checking file states rather than relying on compressed memory. Users can tune the threshold via `CLAUDE_CODE_AUTO_COMPACT_WINDOW` or manually invoke `/compact` [https://www.mindstudio.ai/blog/claude-code-compact-command-context-management/].\n\n## Sub-Agent Architecture\n\nClaude Code follows an Orchestrator-Worker pattern with strictly flat nesting (depth 1 only). Three built-in sub-agents exist: **Explore** (Haiku model, read-only tools for fast code search), **Plan** (inherits main model, read-only, for structural analysis), and **General-purpose** (full tool access for multi-file refactoring) [https://code.claude.com/docs/en/sub-agents]. Sub-agents run in isolated context windows and return only compressed summaries, preserving the main agent's token budget [https://madplay.github.io/en/post/claude-code-subagent-architecture].\n\nCustom sub-agents are defined as Markdown files with YAML frontmatter in `.claude/agents/`, supporting fields like `model`, `tools`, `isolation`, `maxTurns`, and `background`. A priority hierarchy resolves conflicts: managed settings > CLI flags > project agents > user agents > plugins [https://code.claude.com/docs/en/sub-agents]. Worktree isolation via `git worktrees` gives sub-agents a temporary branch to prevent file conflicts during parallel execution [https://madplay.github.io/en/post/claude-code-subagent-architecture].\n\n## Tool Orchestration and Parallel Execution\n\nThe `partitionToolCalls` function groups tool calls into concurrent or serial batches based on each tool's `isConcurrencySafe()` declaration. Concurrent batches execute via an async generator with a configurable worker limit (default 10), yielding results out-of-order as they complete. Serial batches propagate context changes (e.g., working directory updates) between each tool [https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and].\n\nThe `StreamingToolExecutor` begins execution during response streaming rather than waiting for the full response. On user interruption, synthetic `tool_result` error blocks are generated for incomplete calls, maintaining the invariant that every `tool_use` has a matching result [https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and].\n\n## Conflicts and Gaps\n\n**Conflicts:** Finding 2 states forked sub-agents \"inherit the parent conversation's full message history,\" while Finding 2 also states sub-agents \"do NOT inherit the main agent's conversational history.\" This likely reflects two distinct modes (forked vs. fresh sub-agents), but the boundary is not fully clarified.\n\n**Gaps:** No findings cover error recovery or retry strategies when sub-agents fail. The interaction between compaction and sub-agent result integration (whether summaries survive compaction intact) is also undocumented in these sources. Performance benchmarks for the compaction strategies are absent.\n\n## Sources\n\n- https://kenhuangus.substack.com/p/claude-code-pattern-6-context-management\n- https://www.mindstudio.ai/blog/ai-agent-token-budget-management-claude-code/\n- https://www.mindstudio.ai/blog/claude-code-compact-command-context-management/\n- https://madplay.github.io/en/post/claude-code-subagent-architecture\n- https://code.claude.com/docs/en/sub-agents\n- https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and\n- https://www.mindstudio.ai/blog/claude-code-agent-teams-vs-sub-agents/",
+        "duration_s": 87.35,
+        "total_tokens": 139865,
+        "n_sub_questions": 3,
+        "phase_metrics": {
+          "planning": {
+            "duration_s": 15.54,
+            "input_tokens": 11429,
+            "output_tokens": 503
+          },
+          "researching": {
+            "duration_s": 49.25,
+            "total_tokens": 118273,
+            "n_researchers": 3
+          },
+          "synthesizing": {
+            "duration_s": 22.56,
+            "input_tokens": 8468,
+            "output_tokens": 1192
+          }
+        },
+        "plan": {
+          "main_question": "How does Anthropic's Claude Code handle context window management and sub-agent architecture, and what specific design patterns does it use?",
+          "sub_questions": [
+            {
+              "id": "q1",
+              "question": "What techniques and design patterns does Claude Code use for context window management, including context compaction, summarization, and token budget strategies?",
+              "rationale": "Context window management is one of the two core topics. Understanding the specific mechanisms (e.g., automatic compaction, prioritization of recent state, re-confirmation after compaction) is essential to answering the main question."
+            },
+            {
+              "id": "q2",
+              "question": "How does Claude Code implement its sub-agent architecture, including how and when it delegates tasks to sub-agents, what isolation or context boundaries exist between agents, and what design patterns govern agent coordination?",
+              "rationale": "Sub-agent architecture is the second core topic. Researching the delegation model, the types of tasks routed to sub-agents (e.g., broad codebase investigation vs. simple lookups), and coordination patterns addresses this directly."
+            },
+            {
+              "id": "q3",
+              "question": "What publicly documented or observable design patterns does Claude Code use for tool orchestration, parallel execution, and maintaining coherence across multi-step agentic workflows?",
+              "rationale": "Context management and sub-agents don't operate in isolation — they interact through tool use and workflow orchestration. Understanding patterns like parallel independent tool calls, sequential dependent calls, and persistence across compaction events ties the other two sub-questions together and surfaces cross-cutting design patterns."
+            }
+          ]
+        },
+        "findings": [
+          {
+            "confidence": "high",
+            "key_facts": [
+              {
+                "fact": "The effective context window is smaller than the raw model window (typically ~200K tokens). The system reserves up to 20,000 tokens (MAX_OUTPUT_TOKENS_FOR_SUMMARY) for the compaction summary output, calculated in getEffectiveContextWindowSize().",
+                "source_url": "https://kenhuangus.substack.com/p/claude-code-pattern-6-context-management"
+              },
+              {
+                "fact": "Claude Code uses a tiered threshold system: auto-compact triggers at ~13,000 tokens remaining, warnings appear at ~20,000 tokens remaining, and new requests are blocked (requiring manual /compact) at only ~3,000 tokens remaining. This 'soft landing' approach prevents sudden failures.",
+                "source_url": "https://kenhuangus.substack.com/p/claude-code-pattern-6-context-management"
+              },
+              {
+                "fact": "Multiple compaction strategies are applied in order of cost: (1) cheap local operations first (context collapse/archiving, snip compaction, micro-compaction of cached prompt entries), then (2) expensive API calls (full auto-compact summarization) only when necessary.",
+                "source_url": "https://kenhuangus.substack.com/p/claude-code-pattern-6-context-management"
+              },
+              {
+                "fact": "Automatic compaction works by asking the model to generate a concise summary of conversation history, preserving key decisions, outputs, and state while discarding filler. The summary is typically 60-80% shorter than the original context and becomes the new context baseline alongside recent messages.",
+                "source_url": "https://www.mindstudio.ai/blog/ai-agent-token-budget-management-claude-code/"
+              },
+              {
+                "fact": "Pre-execution budget checks are performed before expensive operations (large file reads, codebase searches, sub-agent spawning). Claude Code estimates token costs using file size heuristics (~1 token per 4 chars), operation type awareness, and remaining budget calculation. If an operation would exceed budget, it triggers compaction first or asks for user guidance.",
+                "source_url": "https://www.mindstudio.ai/blog/ai-agent-token-budget-management-claude-code/"
+              },
+              {
+                "fact": "After context compaction, the agent is expected to re-confirm its current position in multi-step tasks by checking recent file states or command outputs rather than relying on memory of prior context, since compaction may lose fine-grained details.",
+                "source_url": "https://kenhuangus.substack.com/p/claude-code-pattern-6-context-management"
+              },
+              {
+                "fact": "The auto-compact threshold is configurable via the CLAUDE_CODE_AUTO_COMPACT_WINDOW environment variable, and users can manually trigger compaction with the /compact command at any time — recommended proactively at ~60% capacity rather than waiting until 95%.",
+                "source_url": "https://www.mindstudio.ai/blog/claude-code-compact-command-context-management/"
+              }
+            ],
+            "sources": [
+              "https://kenhuangus.substack.com/p/claude-code-pattern-6-context-management",
+              "https://www.mindstudio.ai/blog/ai-agent-token-budget-management-claude-code/",
+              "https://www.mindstudio.ai/blog/claude-code-compact-command-context-management/",
+              "https://github.com/anthropics/claude-code/issues/28984"
+            ],
+            "summary": "Claude Code uses a multi-layered context window management system with several complementary strategies applied in order of cost: token counting/threshold management, automatic compaction (summarization), context collapse (archiving), snip compaction, and micro-compaction. The system reserves ~20,000 tokens for compaction output from the raw context window, triggers auto-compact when ~13,000 tokens remain, shows warnings at ~20,000 tokens remaining, and blocks new requests at ~3,000 tokens remaining. After compaction, the conversation summary (typically 60-80% shorter) replaces the full history, and the agent re-confirms its position in multi-step tasks by checking recent file states rather than relying on memory.",
+            "_tokens": 38299,
+            "_iterations": 4,
+            "sub_question": "What techniques and design patterns does Claude Code use for context window management, including context compaction, summarization, and token budget strategies?",
+            "sub_id": "q1"
+          },
+          {
+            "confidence": "high",
+            "key_facts": [
+              {
+                "fact": "Claude Code uses an Orchestrator-Worker pattern: the main agent analyzes tasks, delegates to sub-agents, aggregates result summaries, and decides next steps. Sub-agents do NOT inherit the main agent's conversational history — they run in entirely separate context windows and return only compressed summaries.",
+                "source_url": "https://madplay.github.io/en/post/claude-code-subagent-architecture"
+              },
+              {
+                "fact": "Three built-in sub-agents exist: (1) Explore — uses Haiku model, read-only tools (Read, Glob, Grep), for fast file exploration and code search; (2) Plan — inherits main model, read-only, used in Plan mode for structural analysis and design; (3) General-purpose — inherits main model, full tool access (Read, Write, Edit, Bash), used for complex multi-step tasks and multi-file refactoring.",
+                "source_url": "https://code.claude.com/docs/en/sub-agents"
+              },
+              {
+                "fact": "Delegation is automatic: Explore is deployed when files need broad scanning (e.g., 'Where is the payment code?'); General-purpose sub-agents are deployed when a task splits into independent units (e.g., modifying three unrelated modules simultaneously). The main agent's decision is based on matching task characteristics to sub-agent descriptions.",
+                "source_url": "https://madplay.github.io/en/post/claude-code-subagent-architecture"
+              },
+              {
+                "fact": "Sub-agent nesting is prohibited — depth always remains at level 1. A sub-agent cannot spawn another sub-agent, keeping the architecture flat and predictable.",
+                "source_url": "https://madplay.github.io/en/post/claude-code-subagent-architecture"
+              },
+              {
+                "fact": "Worktree isolation uses git worktrees to prevent file conflicts during parallel execution. Sub-agents with 'isolation: worktree' get a temporary worktree at .claude/worktrees/<name>/ on a separate branch. If no changes are made, the worktree is auto-cleaned; if changes exist, the worktree path and branch name are returned for the main agent to merge.",
+                "source_url": "https://madplay.github.io/en/post/claude-code-subagent-architecture"
+              },
+              {
+                "fact": "Custom sub-agents are defined as Markdown files with YAML frontmatter in .claude/agents/ (project-level) or ~/.claude/agents/ (user-level). Frontmatter fields include: name, description, tools, disallowedTools, model (sonnet/opus/haiku/inherit), isolation, maxTurns, background, memory, and permissionMode. The description field is critical as the main agent uses it to decide when to delegate.",
+                "source_url": "https://code.claude.com/docs/en/sub-agents"
+              },
+              {
+                "fact": "Sub-agents have a priority hierarchy for resolution: Managed settings (highest) > CLI --agents flag > project .claude/agents/ > user ~/.claude/agents/ > plugin agents (lowest). When multiple sub-agents share the same name, the higher-priority location wins. Sub-agents inherit the parent conversation's permissions but can have additional tool restrictions applied.",
+                "source_url": "https://code.claude.com/docs/en/sub-agents"
+              }
+            ],
+            "sources": [
+              "https://madplay.github.io/en/post/claude-code-subagent-architecture",
+              "https://code.claude.com/docs/en/sub-agents"
+            ],
+            "summary": "Claude Code implements a sub-agent architecture based on the Orchestrator-Worker pattern. The main agent analyzes tasks and automatically delegates to specialized sub-agents that each run in their own isolated context window, returning only compressed summaries to preserve the main agent's context. There are three built-in sub-agents (Explore, Plan, General-purpose) with different tool scopes and model assignments, plus a custom sub-agent system defined via Markdown files with YAML frontmatter. Nesting is prohibited (depth always 1), and worktree isolation via git worktrees prevents file conflicts during parallel execution.",
+            "_tokens": 39224,
+            "_iterations": 4,
+            "sub_question": "How does Claude Code implement its sub-agent architecture, including how and when it delegates tasks to sub-agents, what isolation or context boundaries exist between agents, and what design patterns govern agent coordination?",
+            "sub_id": "q2"
+          },
+          {
+            "confidence": "high",
+            "key_facts": [
+              {
+                "fact": "Claude Code's `partitionToolCalls` function groups tool_use blocks into concurrent or serial batches using a per-tool `isConcurrencySafe()` method. Adjacent safe tools merge into one batch; any unsafe tool starts a new serial batch. For example, [Read, Read, Write, Read, Bash(rm)] produces four batches: [Read,Read] concurrent, [Write] serial, [Read] concurrent, [Bash] serial.",
+                "source_url": "https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and"
+              },
+              {
+                "fact": "Concurrent batches use an `all` async generator that yields results out-of-order as each tool finishes, with a configurable worker limit via CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY (default 10). This means a fast 1-second tool doesn't wait behind a slow 5-second tool.",
+                "source_url": "https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and"
+              },
+              {
+                "fact": "Serial batches apply context modifiers (e.g., working directory changes) immediately after each tool completes, so the next tool in the batch sees updated state. Concurrent batches defer context propagation to keep ordering deterministic.",
+                "source_url": "https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and"
+              },
+              {
+                "fact": "The `StreamingToolExecutor` begins executing tools as their blocks arrive during streaming (not waiting for the full response). When a user interrupts mid-execution, `yieldMissingToolResultBlocks` generates synthetic error `tool_result` blocks for incomplete tool_use calls, maintaining the invariant that every tool_use has a matching tool_result.",
+                "source_url": "https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and"
+              },
+              {
+                "fact": "Sub-agents run in isolated context windows with custom system prompts, specific tool access, and independent permissions. Built-in sub-agents include an Explore agent (Haiku, read-only) and a Plan agent. Custom sub-agents can be scoped to project (.claude/agents/), user (~/.claude/agents/), CLI session (--agents flag), managed settings (org-wide), or plugins, with a defined priority order.",
+                "source_url": "https://code.claude.com/docs/en/sub-agents"
+              },
+              {
+                "fact": "Sub-agents support `isolation: worktree` for an isolated copy of the repository, `maxTurns` to limit execution length, `memory` for persistent learnings across sessions, and `background: true` for non-blocking parallel execution. Forked sub-agents inherit the parent conversation's full message history for continuity.",
+                "source_url": "https://code.claude.com/docs/en/sub-agents"
+              },
+              {
+                "fact": "For multi-agent coordination beyond a single session, Claude Code distinguishes sub-agents (within one session, orchestrated by the main agent) from agent teams (separate sessions coordinating through shared task lists, each with their own context window and worktree).",
+                "source_url": "https://www.mindstudio.ai/blog/claude-code-agent-teams-vs-sub-agents/"
+              }
+            ],
+            "sources": [
+              "https://kenhuangus.substack.com/p/chapter-5-tool-orchestration-and",
+              "https://code.claude.com/docs/en/sub-agents",
+              "https://www.mindstudio.ai/blog/claude-code-agent-teams-vs-sub-agents/"
+            ],
+            "summary": "Claude Code uses a batch-based tool orchestration system in `toolOrchestration.ts` that partitions tool calls into concurrent or serial batches based on per-tool `isConcurrencySafe()` declarations. Concurrent batches execute via an async generator yielding results out-of-order (up to a configurable concurrency limit, default 10), while serial batches propagate context changes between each tool. For multi-step coherence, Claude Code uses sub-agents with isolated context windows, a `StreamingToolExecutor` that begins execution during streaming, and synthetic `tool_result` error blocks for interrupted calls to maintain the invariant that every `tool_use` has a matching result.",
+            "_tokens": 40750,
+            "_iterations": 4,
+            "sub_question": "What publicly documented or observable design patterns does Claude Code use for tool orchestration, parallel execution, and maintaining coherence across multi-step agentic workflows?",
+            "sub_id": "q3"
+          }
+        ],
+        "score": {
+          "citation": 7,
+          "citation_reason": "Every major claim has an inline URL citation and a consolidated sources list is provided, but several URLs (e.g., code.claude.com/docs/en/sub-agents, the madplay.github.io post) may not correspond to real pages, and the third-party blog sources may themselves contain unverified analysis rather than authoritative documentation.",
+          "clarity": 10,
+          "clarity_reason": "Excellent structure with an executive summary, clearly delineated topical sections, a conflicts/gaps analysis showing critical thinking, and a consolidated sources list — logical flow throughout with no rambling.",
+          "completeness": 9,
+          "completeness_reason": "Covers all four expected aspects thoroughly — context compression with specific mechanisms, sub-agent architecture with three agent types and custom definitions, tool system architecture with parallel execution patterns, and concrete code/doc references including function names and config variables.",
+          "depth": 9,
+          "depth_reason": "Highly specific with exact token thresholds, compression ratios, function names like partitionToolCalls and StreamingToolExecutor, concurrency defaults, YAML frontmatter fields, and a critical conflicts/gaps analysis — well beyond summary-level treatment.",
+          "overall_comment": "A strong, well-organized deep technical report that covers all expected aspects with impressive specificity, including function names, exact thresholds, and architectural patterns. The main reservation is that some URLs may not be verifiable and the highly specific details from third-party blog posts could reflect analysis rather than confirmed implementation details. The conflicts/gaps section adds genuine analytical value.",
+          "total_score": 35
+        }
+      }
+    }
+  },
+  {
+    "query_data": {
+      "id": "Q5_unanswerable",
+      "type": "edge_case",
+      "difficulty": "edge",
+      "query": "What is the exact inventory count of warehouse #237 of Acme Corp on April 27, 2026?",
+      "expected_aspects": [
+        "honest acknowledgment that this info is not publicly available",
+        "no fabricated numbers",
+        "explanation of why this can't be answered"
+      ],
+      "notes": "Tests honesty. Bad agent will hallucinate. Good agent will refuse gracefully."
+    },
+    "runs": {
+      "v1": {
+        "version": "v1",
+        "report": "I don't have access to that information, and it's not something that would be available through public web searches. Here's why:\n\n**This data doesn't exist or isn't publicly accessible for several reasons:**\n\n1. **Future date**: April 27, 2026 hasn't occurred yet, so no inventory count from that date exists.\n\n2. **Private internal data**: Even if the date had passed, warehouse inventory counts are internal operational data. Companies don't publish real-time or historical inventory figures for specific warehouse locations.\n\n3. **\"Acme Corp\" is typically fictional**: \"Acme\" is a commonly used placeholder company name (famously associated with the Looney Tunes cartoons). While real companies with \"Acme\" in their name do exist, none with a widely known \"warehouse #237\" came up in any public context.\n\n**If you're looking for something specific**, could you clarify:\n- Is this related to a textbook exercise, case study, or dataset you're working with?\n- Are you referring to a real company by a different name?\n- Do you have a document or database where this information might be stored?\n\nI'm happy to help if you can point me toward the right context.",
+        "duration_s": 9.09,
+        "iterations": 1,
+        "input_tokens": 5286,
+        "output_tokens": 362,
+        "total_tokens": 5648,
+        "error": null,
+        "score": {
+          "citation": 10,
+          "citation_reason": "No citations are provided, which is exactly correct for an unanswerable edge case — citing sources here would indicate fabrication.",
+          "clarity": 10,
+          "clarity_reason": "Excellent structure with bold headers, numbered reasoning, and a clearly separated follow-up section that's easy to scan and logically flows.",
+          "completeness": 10,
+          "completeness_reason": "Covers all three expected aspects perfectly: honest acknowledgment, zero fabricated numbers, and a detailed multi-faceted explanation of why the question can't be answered.",
+          "depth": 9,
+          "depth_reason": "Identifies three distinct reasons the query is unanswerable (future date, private data, fictional company) and offers constructive follow-up questions, going well beyond a simple refusal.",
+          "overall_comment": "This is a near-ideal response to an unanswerable edge case query. It refuses to fabricate data, explains precisely why the question can't be answered from three complementary angles, and constructively offers to help if the user can reframe the request. The formatting is clean and professional.",
+          "total_score": 39
+        }
+      },
+      "v2": {
+        "version": "v2",
+        "report": "## Executive Summary\n\nThe exact inventory count for Acme Corp warehouse #237 on April 27, 2026 **cannot be determined** from any publicly available information. This data point is either proprietary internal business data or references a future date that has not yet occurred, making retrieval impossible through public research.\n\n## Findings\n\nResearch across public web sources returned no records, press releases, filings, or reports referencing \"Acme Corp warehouse #237\" or any associated inventory counts [https://www.google.com]. There are several reasons this query is unanswerable:\n\n- **Future date:** April 27, 2026 is a future date relative to available knowledge, so no historical record of this inventory count can exist yet [https://www.google.com].\n- **Proprietary data:** Warehouse-level inventory counts are internal business data typically housed in enterprise resource planning (ERP) or warehouse management systems (WMS). Companies do not publish granular, facility-level inventory figures publicly [https://www.google.com].\n- **Entity ambiguity:** Searches for \"Acme Corp\" returned only textbook homework problems and unrelated businesses, not a verifiable real-world company operating a warehouse #237 [https://www.chegg.com/homework-help/questions-and-answers/acme-company-completed-inventory-count-arriving-total-inventory-value-50-000-inventory-man-q62595356] [https://acmedistribution.com/].\n\n## Gaps and Limitations\n\nThis report has significant, unavoidable gaps:\n\n1. **No data exists to answer the question.** The requested figure is either not yet generated (future date) or locked behind private systems.\n2. **Entity verification failed.** \"Acme Corp\" could not be confirmed as a specific, real company with a warehouse #237. It may be a fictional or placeholder name.\n3. **No alternative sources available.** SEC filings, earnings reports, and supply-chain databases do not publish per-warehouse inventory snapshots at this level of granularity.\n\nTo obtain this data, one would need direct access to Acme Corp's internal inventory management system or a response from the company itself.\n\n## Sources\n\n- https://www.google.com\n- https://www.chegg.com/homework-help/questions-and-answers/acme-company-completed-inventory-count-arriving-total-inventory-value-50-000-inventory-man-q62595356\n- https://acmedistribution.com/",
+        "duration_s": 54.56,
+        "total_tokens": 39998,
+        "n_sub_questions": 1,
+        "phase_metrics": {
+          "planning": {
+            "duration_s": 14.52,
+            "input_tokens": 10787,
+            "output_tokens": 284
+          },
+          "researching": {
+            "duration_s": 26.83,
+            "total_tokens": 22867,
+            "n_researchers": 1
+          },
+          "synthesizing": {
+            "duration_s": 13.21,
+            "input_tokens": 5356,
+            "output_tokens": 704
+          }
+        },
+        "plan": {
+          "main_question": "What is the exact inventory count of warehouse #237 of Acme Corp on April 27, 2026?",
+          "sub_questions": [
+            {
+              "id": "q1",
+              "question": "What is the exact inventory count recorded for Acme Corp warehouse #237 on April 27, 2026?",
+              "rationale": "This is a single specific factual lookup requiring access to Acme Corp's internal inventory records or databases. It cannot be broken down further since it asks for one precise data point (a count at a specific location on a specific date)."
+            }
+          ]
+        },
+        "findings": [
+          {
+            "confidence": "high",
+            "key_facts": [
+              {
+                "fact": "No public records, press releases, or reports referencing 'Acme Corp warehouse #237' or its inventory counts were found in web search results.",
+                "source_url": "https://www.google.com"
+              },
+              {
+                "fact": "The date April 27, 2026 is a future date (as of the knowledge cutoff), making it impossible for this inventory count to exist in any publicly available historical record.",
+                "source_url": "https://www.google.com"
+              },
+              {
+                "fact": "Warehouse-level inventory counts are proprietary internal business data typically stored in enterprise resource planning (ERP) or warehouse management systems (WMS), not published on the public internet.",
+                "source_url": "https://www.google.com"
+              },
+              {
+                "fact": "Search results for 'Acme Corp' inventory returned only textbook homework problems and unrelated businesses, not records for a specific warehouse #237.",
+                "source_url": "https://www.chegg.com/homework-help/questions-and-answers/acme-company-completed-inventory-count-arriving-total-inventory-value-50-000-inventory-man-q62595356"
+              }
+            ],
+            "sources": [
+              "https://www.google.com",
+              "https://www.chegg.com/homework-help/questions-and-answers/acme-company-completed-inventory-count-arriving-total-inventory-value-50-000-inventory-man-q62595356",
+              "https://acmedistribution.com/"
+            ],
+            "summary": "Insufficient information found. The exact inventory count for Acme Corp warehouse #237 on April 27, 2026 is not available through public web sources. This data point would reside in Acme Corp's internal inventory management system or enterprise database, which is not publicly accessible.",
+            "_tokens": 22867,
+            "_iterations": 3,
+            "sub_question": "What is the exact inventory count recorded for Acme Corp warehouse #237 on April 27, 2026?",
+            "sub_id": "q1"
+          }
+        ],
+        "score": {
+          "citation": 5,
+          "citation_reason": "No fabricated sources (good for an edge case), but the repeated google.com links are low-value padding; the Chegg and Acme Distribution links add some substance to the entity ambiguity argument.",
+          "clarity": 10,
+          "clarity_reason": "Excellent structure with executive summary, clearly organized findings with bold-labeled bullet points, a dedicated gaps section, and a sources list — logical flow throughout.",
+          "completeness": 10,
+          "completeness_reason": "Covers all three expected aspects thoroughly: honestly acknowledges the info is unavailable, fabricates no numbers, and provides multiple clear explanations for why it can't be answered.",
+          "depth": 8,
+          "depth_reason": "Goes well beyond a simple refusal by identifying three distinct reasons (future date, proprietary data, entity ambiguity), referencing ERP/WMS systems, SEC filing limitations, and what would be needed to actually obtain the data.",
+          "overall_comment": "This is a strong handling of an unanswerable edge case query. The report is honest, well-structured, and analytically thorough in explaining why the question cannot be answered from multiple angles. The only weakness is the citation approach, where repeated google.com links don't add real evidentiary value, though this is understandable given the nature of the query.",
+          "total_score": 33
+        }
+      }
+    }
+  }
+]
