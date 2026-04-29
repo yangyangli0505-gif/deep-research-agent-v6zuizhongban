@@ -26,9 +26,15 @@ Orchestrator - 多 agent 协调器
 
 3. 评估指标收集
    总耗时、总 token、各阶段 token 分布——这些数据是后续做评估对比用的。
+
+4. 运行痕迹持久化
+   每次 run 都有唯一 run_id，并按阶段把中间结果落盘。
+   这样后续做调试、评估、失败恢复、query router 都有可靠地基。
 """
 
+import json
 import time
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from agents import PlannerAgent, ResearcherAgent, SynthesizerAgent
 
@@ -39,16 +45,36 @@ class ResearchOrchestrator:
         parallel: bool = True,
         max_workers: int = 5,
         verbose: bool = True,
+        artifact_dir: str | None = None,
+        run_id: str | None = None,
     ):
         """
         Args:
             parallel: 是否并行执行 researchers
             max_workers: 并行时的最大线程数
             verbose: 是否打印日志
+            artifact_dir: 运行产物目录；为空则不落盘
+            run_id: 本次运行的唯一 id
         """
         self.parallel = parallel
         self.max_workers = max_workers
         self.verbose = verbose
+        self.run_id = run_id
+        self.artifact_dir = Path(artifact_dir) if artifact_dir else None
+
+        if self.artifact_dir:
+            self.artifact_dir.mkdir(parents=True, exist_ok=True)
+
+    def _log(self, msg: str):
+        if self.verbose:
+            print(msg)
+
+    def _write_json(self, filename: str, payload: dict):
+        if not self.artifact_dir:
+            return
+        path = self.artifact_dir / filename
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2, default=str)
 
     def run(self, user_question: str) -> dict:
         """完整执行一次研究。
@@ -59,13 +85,24 @@ class ResearchOrchestrator:
                 - plan: Planner 输出的计划
                 - findings: 所有 Researcher 的 finding
                 - metrics: 性能指标
+                - run_id: 本次运行 id
         """
         start_time = time.time()
         metrics = {"phases": {}}
 
+        self._write_json(
+            "run_meta.json",
+            {
+                "run_id": self.run_id,
+                "question": user_question,
+                "parallel": self.parallel,
+                "max_workers": self.max_workers,
+                "started_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+            },
+        )
+
         # ===== Phase 1: Planning =====
-        if self.verbose:
-            print(f"\n{'='*60}\nPHASE 1: PLANNING\n{'='*60}")
+        self._log(f"\n{'='*60}\nPHASE 1: PLANNING\n{'='*60}")
         phase_start = time.time()
 
         planner = PlannerAgent(verbose=self.verbose)
@@ -77,22 +114,33 @@ class ResearchOrchestrator:
             "output_tokens": planner.total_output_tokens,
         }
 
+        self._write_json(
+            "phase_1_planning.json",
+            {
+                "run_id": self.run_id,
+                "question": user_question,
+                "plan": plan,
+                "metrics": metrics["phases"]["planning"],
+            },
+        )
+
         if "error" in plan:
-            return {
+            result = {
+                "run_id": self.run_id,
                 "report": f"[Planning failed: {plan['error']}]",
                 "plan": plan,
                 "findings": [],
                 "metrics": metrics,
             }
+            self._write_json("final_result.json", result)
+            return result
 
-        if self.verbose:
-            print(f"\nPlan: {len(plan.get('sub_questions', []))} sub-questions")
-            for sq in plan.get("sub_questions", []):
-                print(f"  [{sq['id']}] {sq['question']}")
+        self._log(f"\nPlan: {len(plan.get('sub_questions', []))} sub-questions")
+        for sq in plan.get("sub_questions", []):
+            self._log(f"  [{sq['id']}] {sq['question']}")
 
         # ===== Phase 2: Researching =====
-        if self.verbose:
-            print(f"\n{'='*60}\nPHASE 2: RESEARCHING (parallel={self.parallel})\n{'='*60}")
+        self._log(f"\n{'='*60}\nPHASE 2: RESEARCHING (parallel={self.parallel})\n{'='*60}")
         phase_start = time.time()
 
         sub_questions = plan.get("sub_questions", [])
@@ -105,9 +153,17 @@ class ResearchOrchestrator:
             "n_researchers": len(sub_questions),
         }
 
+        self._write_json(
+            "phase_2_researching.json",
+            {
+                "run_id": self.run_id,
+                "findings": findings,
+                "metrics": metrics["phases"]["researching"],
+            },
+        )
+
         # ===== Phase 3: Synthesizing =====
-        if self.verbose:
-            print(f"\n{'='*60}\nPHASE 3: SYNTHESIZING\n{'='*60}")
+        self._log(f"\n{'='*60}\nPHASE 3: SYNTHESIZING\n{'='*60}")
         phase_start = time.time()
 
         synthesizer = SynthesizerAgent(verbose=self.verbose)
@@ -122,6 +178,15 @@ class ResearchOrchestrator:
             "output_tokens": synthesizer.total_output_tokens,
         }
 
+        self._write_json(
+            "phase_3_synthesizing.json",
+            {
+                "run_id": self.run_id,
+                "report": report,
+                "metrics": metrics["phases"]["synthesizing"],
+            },
+        )
+
         # ===== 总指标 =====
         metrics["total_duration_s"] = round(time.time() - start_time, 2)
         metrics["total_tokens"] = (
@@ -132,17 +197,19 @@ class ResearchOrchestrator:
             + metrics["phases"]["synthesizing"]["output_tokens"]
         )
 
-        if self.verbose:
-            print(f"\n{'='*60}\nDONE\n{'='*60}")
-            print(f"Total duration: {metrics['total_duration_s']}s")
-            print(f"Total tokens: {metrics['total_tokens']}")
+        self._log(f"\n{'='*60}\nDONE\n{'='*60}")
+        self._log(f"Total duration: {metrics['total_duration_s']}s")
+        self._log(f"Total tokens: {metrics['total_tokens']}")
 
-        return {
+        result = {
+            "run_id": self.run_id,
             "report": report,
             "plan": plan,
             "findings": findings,
             "metrics": metrics,
         }
+        self._write_json("final_result.json", result)
+        return result
 
     def _run_researchers(self, sub_questions: list[dict]) -> list[dict]:
         """并行或串行执行所有 researchers。"""
@@ -150,14 +217,12 @@ class ResearchOrchestrator:
             return []
 
         if not self.parallel or len(sub_questions) == 1:
-            # 串行
             findings = []
             for sq in sub_questions:
                 finding = self._run_single_researcher(sq)
                 findings.append(finding)
             return findings
 
-        # 并行
         findings = [None] * len(sub_questions)  # 保持顺序
         with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
             future_to_idx = {

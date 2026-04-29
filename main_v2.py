@@ -12,7 +12,17 @@ v2 入口
 
 import sys
 import json
+from pathlib import Path
+from datetime import datetime
 from orchestrator import ResearchOrchestrator
+
+
+def build_run_dir() -> tuple[str, Path]:
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_id = f"run_{timestamp}"
+    run_dir = Path("runs") / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    return run_id, run_dir
 
 
 def main():
@@ -31,7 +41,16 @@ def main():
             "which one performs better and why?"
         )
 
-    orchestrator = ResearchOrchestrator(parallel=parallel, verbose=True)
+    run_id, run_dir = build_run_dir()
+    print(f"\n[Run] {run_id}")
+    print(f"[Artifacts] {run_dir}")
+
+    orchestrator = ResearchOrchestrator(
+        parallel=parallel,
+        verbose=True,
+        run_id=run_id,
+        artifact_dir=str(run_dir),
+    )
     result = orchestrator.run(user_question)
 
     # 打印最终报告
@@ -40,12 +59,18 @@ def main():
 
     # 打印指标
     print(f"\n{'#'*60}\n# METRICS\n{'#'*60}")
-    print(json.dumps(result["metrics"], indent=2))
+    print(json.dumps(result["metrics"], indent=2, ensure_ascii=False))
 
-    # 把完整结果写到 JSON 文件，方便后续评估
+    # 兼容旧路径
     with open("last_run.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2, default=str)
+
+    # 新路径：每次运行自己的结果目录
+    with open(run_dir / "last_run.json", "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2, default=str)
+
     print(f"\nFull result saved to last_run.json")
+    print(f"Run artifacts saved to {run_dir}")
 
 
 if __name__ == "__main__":
