@@ -1,71 +1,114 @@
 """
-Deep Research Agent - 核心 ReAct Loop
-=====================================
+BaseAgent - 通用 ReAct Agent 基类
+=================================
 
-设计原则（面试可能会问的"为什么"，每一条都想清楚）:
+V2 改动说明（面试可能问"v1 到 v2 你改了什么"）:
+1. 把 v1 的 Agent 抽象成 BaseAgent，PlannerAgent/ResearcherAgent/SynthesizerAgent 都继承它
+2. 把 client 创建抽出来，支持 base_url 配置（中转站 / 本地代理 / 官方 API 都能切）
+3. run() 方法返回更丰富的信息（不只是 final_text，还有 messages 历史、token 用量）
+4. 加入 name 字段，方便日志区分不同 sub-agent
+5. 抽象出"是否使用工具"的开关——Synthesizer 不需要工具，只做总结
 
-1. 为什么不用 LangChain/LlamaIndex？
-   - 黑盒太多，出问题难以 debug
-   - LangChain 的 Agent 抽象在 LLM tool_use 原生支持后已经显得冗余
-   - 自己写一遍，每个决策点都可控，也方便面试讲透
-
-2. 为什么用 Anthropic 原生 tool_use 而不是 ReAct 文本解析？
-   - Claude 原生支持 tool_use，结构化输出比解析 "Action: xxx\nAction Input: yyy" 更可靠
-   - 失败模式更少（不会因为模型输出格式漂移而崩溃）
-
-3. 为什么把 Agent 做成类而不是函数？
-   - 需要持有 messages 状态、tool registry、配置参数
-   - 后面 Planner / Researcher / Synthesizer 都会继承这个 base class
+为什么这么设计？
+- 三个 sub-agent 共享 70% 的代码（loop 结构、tool 执行、错误处理）
+- 不同点只在于：system prompt、可用工具、输出格式
+- 用继承 + 配置参数把不同点参数化，是经典的模板方法模式
 """
 
 import os
 import json
-from typing import Callable, Any
+from typing import Callable, Optional
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
-class Agent:
-    """最小 ReAct Agent。
+class AgentResult:
+    """封装 agent 运行结果。
 
-    核心循环：
-        user_input -> LLM -> (tool_use? -> 执行工具 -> 喂回 LLM) -> end_turn -> 输出
+    为什么不只返回 str？
+    - sub-agent 之间需要传递结构化数据，不只是文本
+    - 评估时需要 token 用量、迭代次数等指标
+    - 调试时需要完整的 messages 历史
+    """
+    def __init__(
+        self,
+        final_text: str,
+        messages: list[dict],
+        iterations: int,
+        input_tokens: int = 0,
+        output_tokens: int = 0,
+        error: Optional[str] = None,
+    ):
+        self.final_text = final_text
+        self.messages = messages
+        self.iterations = iterations
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
+        self.error = error
+
+    @property
+    def success(self) -> bool:
+        return self.error is None
+
+    def __repr__(self):
+        return (
+            f"AgentResult(success={self.success}, "
+            f"iterations={self.iterations}, "
+            f"tokens={self.input_tokens}+{self.output_tokens})"
+        )
+
+
+class BaseAgent:
+    """通用 ReAct Agent 基类。
+
+    子类通常只需要重写 system_prompt 和 tools 即可。
+    复杂场景可以重写 run() 实现特殊逻辑。
     """
 
     def __init__(
         self,
+        name: str,
         system_prompt: str,
-        tools: dict[str, dict],
-        model: str = "claude-sonnet-4-6",  # 用 sonnet 性价比最高，opus 留给最终评估
+        tools: Optional[dict[str, dict]] = None,
+        model: str = None,
         max_iterations: int = 10,
+        max_tokens: int = 4096,
         verbose: bool = True,
     ):
         """
         Args:
-            system_prompt: 系统提示词，决定 Agent 的角色和行为
-            tools: 工具字典，格式见 tools/__init__.py 里的 TOOL_REGISTRY
-            model: 使用的 Claude 模型
-            max_iterations: 最大循环次数，防止无限循环（这是必须的安全护栏）
-            verbose: 是否打印中间过程，开发期 True，生产 False
+            name: agent 名字，用于日志区分（"Planner", "Researcher-1" 等)
+            system_prompt: 系统提示
+            tools: 工具字典，None 表示不用工具（Synthesizer 就不用）
+            model: 模型名，默认从环境变量读
+            max_iterations: 最大循环次数
+            max_tokens: 单次响应最大 token 数
+            verbose: 是否打印日志
         """
+        # 客户端配置：支持 base_url（中转站 / 官方 API 切换）
         self.client = Anthropic(
-            base_url=os.getenv("https://api.cc-coding.cc.cd"),
-        )  # 自动从环境变量读 ANTHROPIC_API_KEY
+            api_key=os.getenv("ANTHROPIC_API_KEY"),
+            base_url=os.getenv("ANTHROPIC_BASE_URL") or None,  # 空字符串 → None
+        )
+
+        self.name = name
         self.system_prompt = system_prompt
-        self.tools = tools
-        self.model = model
+        self.tools = tools or {}
+        # 默认模型从环境变量读，方便切换
+        self.model = model or os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022")
         self.max_iterations = max_iterations
+        self.max_tokens = max_tokens
         self.verbose = verbose
+
+        # 每次 run() 重置
         self.messages: list[dict] = []
+        self.total_input_tokens = 0
+        self.total_output_tokens = 0
 
     def _build_tool_schemas(self) -> list[dict]:
-        """把 tools 字典转成 Anthropic API 需要的 schema 格式。
-
-        Anthropic tool schema 格式参考：
-        https://docs.claude.com/en/docs/build-with-claude/tool-use
-        """
+        """转换工具为 Anthropic API schema。"""
         return [
             {
                 "name": name,
@@ -76,91 +119,118 @@ class Agent:
         ]
 
     def _execute_tool(self, tool_name: str, tool_input: dict) -> str:
-        """执行单个工具并返回结果字符串。
-
-        关键设计：
-        - 工具异常不抛出来打断 loop，而是把错误信息当作 tool_result 返回给 LLM
-        - 这样 LLM 可以自己决定要不要重试 / 换工具 / 直接告诉用户失败
-        - 这是 Agent 自适应能力的来源之一
-        """
+        """执行单个工具，异常作为字符串返回（不抛出）。"""
         if tool_name not in self.tools:
-            return f"Error: tool '{tool_name}' not found. Available tools: {list(self.tools.keys())}"
-
+            return f"Error: tool '{tool_name}' not found. Available: {list(self.tools.keys())}"
         try:
             handler: Callable = self.tools[tool_name]["handler"]
             result = handler(**tool_input)
-            # 工具结果如果是 dict/list，序列化成 JSON 给模型看更清楚
             if isinstance(result, (dict, list)):
                 return json.dumps(result, ensure_ascii=False, indent=2)
             return str(result)
         except Exception as e:
-            # 把异常信息原样返回，让 LLM 自己处理
             return f"Tool execution error: {type(e).__name__}: {str(e)}"
 
-    def _log(self, msg: str, color: str = ""):
-        """简单的彩色打印。Windows 终端 colorama 已自动 init。"""
+    def _log(self, msg: str):
+        """打印带 agent 名字前缀的日志。"""
         if self.verbose:
-            print(msg)
+            print(f"[{self.name}] {msg}")
 
-    def run(self, user_input: str) -> str:
-        """主循环。
+    def run(self, user_input: str) -> AgentResult:
+        """主循环。返回 AgentResult。
 
-        返回最终的文本答案。中间过程通过 verbose 打印。
+        关键设计:
+        - 每次 run() 都重置 messages（agent 是无状态的，状态在 result 里）
+        - 这让同一个 agent 实例可以重复使用（节省客户端创建开销）
         """
         self.messages = [{"role": "user", "content": user_input}]
+        self.total_input_tokens = 0
+        self.total_output_tokens = 0
 
-        self._log(f"\n{'='*60}\n[USER] {user_input}\n{'='*60}")
+        self._log(f"START: {user_input[:100]}...")
 
         for iteration in range(self.max_iterations):
-            self._log(f"\n--- Iteration {iteration + 1} ---")
+            try:
+                # 构造 API 请求参数
+                kwargs = {
+                    "model": self.model,
+                    "max_tokens": self.max_tokens,
+                    "system": self.system_prompt,
+                    "messages": self.messages,
+                }
+                # 只有有工具时才传 tools 参数
+                if self.tools:
+                    kwargs["tools"] = self._build_tool_schemas()
 
-            # 调用 LLM
-            response = self.client.messages.create(
-                model=self.model,
-                max_tokens=4096,
-                system=self.system_prompt,
-                tools=self._build_tool_schemas(),
-                messages=self.messages,
-            )
+                response = self.client.messages.create(**kwargs)
 
-            # 把 assistant 的回复加入历史（必须！否则下一轮 LLM 看不到自己刚说了什么）
+                # 累计 token（用于评估）
+                self.total_input_tokens += response.usage.input_tokens
+                self.total_output_tokens += response.usage.output_tokens
+
+            except Exception as e:
+                error_msg = f"API error in iteration {iteration + 1}: {type(e).__name__}: {str(e)}"
+                self._log(error_msg)
+                return AgentResult(
+                    final_text="",
+                    messages=self.messages,
+                    iterations=iteration,
+                    input_tokens=self.total_input_tokens,
+                    output_tokens=self.total_output_tokens,
+                    error=error_msg,
+                )
+
             self.messages.append({"role": "assistant", "content": response.content})
 
-            # 判断是否结束
+            # 正常结束
             if response.stop_reason == "end_turn":
-                # 提取最终文本输出
                 final_text = "\n".join(
                     block.text for block in response.content if block.type == "text"
                 )
-                self._log(f"\n[FINAL ANSWER]\n{final_text}")
-                return final_text
+                self._log(f"DONE in {iteration + 1} iterations, "
+                         f"tokens: {self.total_input_tokens}+{self.total_output_tokens}")
+                return AgentResult(
+                    final_text=final_text,
+                    messages=self.messages,
+                    iterations=iteration + 1,
+                    input_tokens=self.total_input_tokens,
+                    output_tokens=self.total_output_tokens,
+                )
 
-            # 如果是 tool_use，执行所有 tool_use blocks
+            # 工具调用
             if response.stop_reason == "tool_use":
                 tool_results = []
                 for block in response.content:
                     if block.type == "text" and block.text.strip():
-                        # 模型在调工具前可能会说点话，记录一下
-                        self._log(f"[THINKING] {block.text}")
+                        self._log(f"  thinking: {block.text[:150]}")
                     if block.type == "tool_use":
-                        self._log(f"[TOOL CALL] {block.name}({json.dumps(block.input, ensure_ascii=False)})")
+                        self._log(f"  → {block.name}({json.dumps(block.input, ensure_ascii=False)[:100]})")
                         result = self._execute_tool(block.name, block.input)
-                        # 截断过长的输出避免日志爆炸（实际 result 还是完整给 LLM）
-                        preview = result[:200] + "..." if len(result) > 200 else result
-                        self._log(f"[TOOL RESULT] {preview}")
                         tool_results.append({
                             "type": "tool_result",
-                            "tool_use_id": block.id,  # 必须对应！否则 API 报 400
+                            "tool_use_id": block.id,
                             "content": result,
                         })
-
-                # 把所有 tool_result 作为一个 user message 喂回去
-                # 注意：role 是 "user"，content 是 list，每个 result 一个 block
                 self.messages.append({"role": "user", "content": tool_results})
                 continue
 
-            # 其他 stop_reason（max_tokens / stop_sequence 等）当作异常
-            self._log(f"[WARNING] Unexpected stop_reason: {response.stop_reason}")
-            return f"Agent stopped unexpectedly: {response.stop_reason}"
+            # 其他停止原因
+            self._log(f"unexpected stop_reason: {response.stop_reason}")
+            return AgentResult(
+                final_text="",
+                messages=self.messages,
+                iterations=iteration + 1,
+                input_tokens=self.total_input_tokens,
+                output_tokens=self.total_output_tokens,
+                error=f"Unexpected stop_reason: {response.stop_reason}",
+            )
 
-        return f"Agent reached max iterations ({self.max_iterations}) without finishing."
+        # 达到最大迭代
+        return AgentResult(
+            final_text="",
+            messages=self.messages,
+            iterations=self.max_iterations,
+            input_tokens=self.total_input_tokens,
+            output_tokens=self.total_output_tokens,
+            error=f"Max iterations ({self.max_iterations}) reached",
+        )

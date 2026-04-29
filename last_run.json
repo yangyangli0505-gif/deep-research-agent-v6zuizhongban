@@ -1,0 +1,175 @@
+{
+  "report": "## Executive Summary\n\nThe first half of 2026 saw an unprecedented wave of LLM releases, with 12 models launching in a single week in March alone. The defining themes are the dominance of Mixture-of-Experts (MoE) architectures, the near-closure of the gap between open-source and proprietary models, a shift from raw scale to reasoning efficiency (\"cognitive density\"), and the emergence of agentic AI as a mainstream capability. Chinese AI labs now lead the open-weight frontier, while proprietary models from Anthropic, OpenAI, and Google retain a narrowing edge on the hardest benchmarks.\n\n## Major Proprietary Releases\n\n**OpenAI** shipped GPT-5.4 in March in three variants — Standard, Thinking (chain-of-thought at ~3x cost), and Pro (enterprise-focused with extended context) [https://www.digitalapplied.com/blog/12-ai-models-released-one-week-march-2026-developer-guide]. **Anthropic** released Claude Opus 4.6 on February 5 with a 1M-token context window and \"adaptive thinking\" that dynamically allocates compute by prompt complexity. In April, Anthropic confirmed Claude Mythos, its most capable model, but restricted access to ~50 critical infrastructure organizations for defensive cybersecurity [https://whatllm.org/blog/new-ai-models-april-2026]. **Google** launched Gemini 3.1 Pro (February 19), which doubled prior ARC-AGI-2 scores to 77.1%, and the open-source Gemma 4 family with edge-deployable 2B/4B variants [https://scalac.io/blog/last-month-in-ai-february-2026/]. **xAI** released Grok 4.20 in March with a 2M-token context window and leading hallucination benchmarks [https://www.digitalapplied.com/blog/12-ai-models-released-one-week-march-2026-developer-guide].\n\n## Open-Source and Open-Weight Models\n\nChinese labs dominate this generation. **MiniMax M2.5** (229B total/10B active) scored 80.2% on SWE-Bench Verified — within 0.6 points of Claude Opus 4.6 — at roughly 1/8th the cost [https://fireworks.ai/blog/best-open-source-llms]. **Zhipu AI's GLM-5.1** (744B/40B active, MIT license) reportedly beat both Opus 4.6 and GPT-5.4 on SWE-Bench Pro [https://whatllm.org/blog/new-ai-models-april-2026]. **DeepSeek V4** introduced hybrid attention that cuts KV-cache by ~90%, while **Xiaomi's MiMo-V2.5-Pro** matches Opus 4.6 capability using 40–60% fewer tokens [https://www.bentoml.com/blog/navigating-the-world-of-open-source-large-language-models]. Six of the seven top open models use MoE, activating only 3–5% of total parameters per token.\n\n## Key Technical Breakthroughs\n\n- **Cognitive density over scale:** Models like GPT-5.3 prioritize knowledge-per-byte efficiency rather than parameter count [https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026].\n- **Native multimodality:** Text, image, audio, and video processed in a single architecture (DeepSeek V4, Gemma 4, Qwen 3.5).\n- **Context windows:** 1M tokens is now standard; Grok 4.20 reaches 2M tokens.\n- **Agentic AI:** Multi-step autonomous workflows are now a core capability, with Gartner predicting 40% of enterprise apps will embed task-specific agents by year-end.\n- **~10x inference cost reduction**, driven by MoE efficiency and new hardware (Nvidia H300, Meta MTIA 500) [https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026].\n\n## Conflicts and Gaps\n\n- Finding 3 references GPT-5.**3** for cognitive density, while Finding 1 covers GPT-5.**4** — it is unclear whether these are the same or sequential releases.\n- DeepSeek V4's release date is inconsistent: Finding 1 says \"expected early March\" while Finding 2 treats it as released. Its reported China-only early access was not confirmed or denied by later findings.\n- Meta's Llama and its 2026 status receive minimal coverage across all findings — a notable gap given Meta's historical role.\n- Benchmark claims (especially GLM-5.1 beating Opus 4.6 and GPT-5.4) come from vendor announcements and lack independent verification.\n\n## Sources\n\n- https://www.digitalapplied.com/blog/12-ai-models-released-one-week-march-2026-developer-guide\n- https://whatllm.org/blog/new-ai-models-april-2026\n- https://scalac.io/blog/last-month-in-ai-february-2026/\n- https://www.bentoml.com/blog/navigating-the-world-of-open-source-large-language-models\n- https://fireworks.ai/blog/best-open-source-llms\n- https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026\n- https://www.clarifai.com/blog/llms-and-ai-trends",
+  "plan": {
+    "main_question": "What are the major LLM releases in 2026?",
+    "sub_questions": [
+      {
+        "id": "q1",
+        "question": "What large language models were released or announced by major AI companies (e.g., OpenAI, Google DeepMind, Anthropic, Meta, Mistral, xAI) in 2026, including model names, release dates, and key capabilities?",
+        "rationale": "This directly addresses the core question by identifying the specific major LLM releases from leading AI labs in 2026."
+      },
+      {
+        "id": "q2",
+        "question": "What notable open-source or open-weight LLMs were released in 2026, and how did they compare to proprietary models in benchmarks and adoption?",
+        "rationale": "Open-source LLMs are a significant category of releases that may come from different organizations than the major labs, covering a different angle of the LLM landscape in 2026."
+      },
+      {
+        "id": "q3",
+        "question": "What were the key technical breakthroughs or new capabilities introduced by LLMs released in 2026 (e.g., longer context windows, multimodal abilities, reasoning improvements, new architectures)?",
+        "rationale": "Understanding what made 2026 releases notable beyond just names and dates helps assess their significance and what distinguished them from prior generations."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "confidence": "high",
+      "key_facts": [
+        {
+          "fact": "OpenAI released GPT-5.4 in three variants (Standard, Thinking, Pro) during the week of March 10-16, 2026. Thinking adds chain-of-thought reasoning at 2-4x latency and ~3x cost; Pro targets enterprise with extended context and domain-specific performance.",
+          "source_url": "https://www.digitalapplied.com/blog/12-ai-models-released-one-week-march-2026-developer-guide"
+        },
+        {
+          "fact": "Anthropic released Claude Opus 4.6 on February 5, 2026 with a 1M token context window (beta), improved coding, and agentic task handling. On April 7, Anthropic confirmed Claude Mythos — its most capable model ever — but restricted it to ~50 critical infrastructure organizations under 'Project Glasswing' for defensive cybersecurity use, at $25/$125 per million input/output tokens.",
+          "source_url": "https://whatllm.org/blog/new-ai-models-april-2026"
+        },
+        {
+          "fact": "Google released Gemini 3.1 Pro on February 19, 2026 with 77.1% on ARC-AGI-2 and a 1M token context window. On April 1, Google released the Gemma 4 open-source family (Apache 2.0) in four variants (27B, 26B-A4B MoE, E4B, E2B) with native multimodal text/image/audio support, including edge-deployable 2B and 4B models.",
+          "source_url": "https://scalac.io/blog/last-month-in-ai-february-2026/"
+        },
+        {
+          "fact": "xAI released Grok 4.2 Beta in February 2026 with native multi-agent architecture, followed by Grok 4.20 in March 2026 featuring a 2-million token context window and leading third-party hallucination evaluations (TruthfulQA, HaluEval, FactScore).",
+          "source_url": "https://www.digitalapplied.com/blog/12-ai-models-released-one-week-march-2026-developer-guide"
+        },
+        {
+          "fact": "Mistral released Mistral Small 4 in March 2026 (Apache 2.0, 6.5B active parameters), an efficiency-tier model strong on instruction following and multilingual tasks, available for self-hosting via GGUF weights.",
+          "source_url": "https://whatllm.org/blog/new-ai-models-april-2026"
+        },
+        {
+          "fact": "Zhipu AI released GLM-5 (754B parameters, MIT license) on February 11, 2026, followed by GLM-5.1 (744B total, 40B active MoE, MIT license) on April 7, which reportedly beat both Claude Opus 4.6 and GPT-5.4 on SWE-Bench Pro for real-world software engineering.",
+          "source_url": "https://whatllm.org/blog/new-ai-models-april-2026"
+        },
+        {
+          "fact": "Other notable 2026 releases include Alibaba's Qwen 3.5 family (February, 397B total/17B active, first Qwen with native multimodal), MiniMax M2.5 (February 12, near SOTA at $0.30/M input tokens), and DeepSeek V4 (expected early March, controversially given early access to Chinese semiconductor companies only).",
+          "source_url": "https://scalac.io/blog/last-month-in-ai-february-2026/"
+        }
+      ],
+      "sources": [
+        "https://www.digitalapplied.com/blog/12-ai-models-released-one-week-march-2026-developer-guide",
+        "https://whatllm.org/blog/new-ai-models-april-2026",
+        "https://scalac.io/blog/last-month-in-ai-february-2026/"
+      ],
+      "summary": "In 2026, major AI companies released a rapid succession of large language models. Key releases include: OpenAI's GPT-5.4 (March, in Standard/Thinking/Pro variants); Anthropic's Claude Opus 4.6 (February 5) and Claude Mythos (April 7, gated to ~50 organizations); Google's Gemini 3.1 Pro (February 19) and Gemma 4 family (April 1, open-source); xAI's Grok 4.2 Beta (February) and Grok 4.20 (March, with 2M context window); Mistral Small 4 (March, open-source); and several Chinese lab releases including Zhipu AI's GLM-5 (February) and GLM-5.1 (April 7, MIT license). The pace was extraordinary, with 12 models released in a single week in March 2026.",
+      "_tokens": 60459,
+      "_iterations": 5,
+      "sub_question": "What large language models were released or announced by major AI companies (e.g., OpenAI, Google DeepMind, Anthropic, Meta, Mistral, xAI) in 2026, including model names, release dates, and key capabilities?",
+      "sub_id": "q1"
+    },
+    {
+      "confidence": "high",
+      "key_facts": [
+        {
+          "fact": "DeepSeek-V4 (released 2026) comes in two MoE variants (V4 and V4-Pro) with MIT license, supports 1M-token context, and uses hybrid Compressed Sparse Attention/Heavily Compressed Attention to reduce KV-cache by ~90% vs V3.2. DeepSeek reports V4-Pro quality is close to Claude Opus 4.6 non-thinking mode for agentic coding tasks.",
+          "source_url": "https://www.bentoml.com/blog/navigating-the-world-of-open-source-large-language-models"
+        },
+        {
+          "fact": "Xiaomi's MiMo-V2.5-Pro (2026) uses a hybrid sliding-window/global attention architecture at 6:1 ratio, cutting KV-cache by ~7x. It matches or surpasses DeepSeek-V4-Pro and Kimi-K2.6 on coding/agent tasks and achieves comparable capability to Claude Opus 4.6 while using 40-60% fewer tokens per trajectory on ClawEval.",
+          "source_url": "https://www.bentoml.com/blog/navigating-the-world-of-open-source-large-language-models"
+        },
+        {
+          "fact": "Kimi K2.5 (January 2026) is a 1-trillion-parameter MoE model (32B active) with native vision via 400M MoonViT encoder, achieving 76.8% on SWE-Bench Verified and 87.6% on GPQA-Diamond. Community reports indicate ~1/8th the API cost of Claude Opus for comparable coding quality, with Chatbot Arena ELO of 1451.",
+          "source_url": "https://fireworks.ai/blog/best-open-source-llms"
+        },
+        {
+          "fact": "MiniMax-M2.5 (February 2026, 229B total/10B active) scored 80.2% on SWE-Bench Verified, nearly matching Claude Opus 4.6's 80.8%. GLM-5 (February 2026, 744B total/40B active) scored 77.8% on SWE-Bench and 86.0% on GPQA-Diamond.",
+          "source_url": "https://fireworks.ai/blog/best-open-source-llms"
+        },
+        {
+          "fact": "MoE architectures dominate the 2026 open-source generation: 6 of 7 top models use Mixture-of-Experts, activating only a fraction (often 3-5%) of total parameters per token, which directly reduces GPU costs. Most are released under MIT or Apache 2.0 licenses enabling commercial use.",
+          "source_url": "https://fireworks.ai/blog/best-open-source-llms"
+        },
+        {
+          "fact": "Despite closing the gap, proprietary models still lead on key benchmarks: Claude Opus 4.6 scores 99% GSM8K, 91% MMLU, 80.8% SWE-Bench, and 91.3% GPQA-Diamond — maintaining a consistent edge over the best open models, particularly on knowledge (MMLU) and graduate-level reasoning (GPQA).",
+          "source_url": "https://fireworks.ai/blog/best-open-source-llms"
+        },
+        {
+          "fact": "Chinese AI labs (DeepSeek, Xiaomi, Moonshot/Kimi, MiniMax, Zhipu/GLM) dominate the 2026 open-weight frontier, with most top releases originating from China. Google's Gemma series and Meta's Llama remain relevant but are not leading the frontier tier in this generation.",
+          "source_url": "https://www.bentoml.com/blog/navigating-the-world-of-open-source-large-language-models"
+        }
+      ],
+      "sources": [
+        "https://www.bentoml.com/blog/navigating-the-world-of-open-source-large-language-models",
+        "https://fireworks.ai/blog/best-open-source-llms",
+        "https://featherless.ai/blog/best-open-source-llms-2026",
+        "https://benchlm.ai/"
+      ],
+      "summary": "In 2026, the open-source/open-weight LLM landscape saw major releases from DeepSeek (V4), Xiaomi (MiMo-V2.5-Pro), Moonshot AI (Kimi K2.5/K2.6), MiniMax (M2.5), Zhipu AI (GLM-5), and others. These models are predominantly Mixture-of-Experts (MoE) architectures with trillion-scale total parameters but only 10B-40B active per token. They have closed the gap significantly with proprietary models like Claude Opus 4.6 on benchmarks such as SWE-Bench Verified (MiniMax-M2.5 at 80.2% vs Opus 4.6 at 80.8%) and GPQA-Diamond, while offering dramatically lower inference costs — with some models reported at roughly 1/8th the cost of proprietary alternatives.",
+      "_tokens": 57964,
+      "_iterations": 5,
+      "sub_question": "What notable open-source or open-weight LLMs were released in 2026, and how did they compare to proprietary models in benchmarks and adoption?",
+      "sub_id": "q2"
+    },
+    {
+      "confidence": "medium",
+      "key_facts": [
+        {
+          "fact": "The focus shifted from increasing parameter counts to enhancing 'cognitive density' and reasoning. Google's Gemini 3.1 Pro reportedly doubled previous scores on the ARC-AGI-2 advanced reasoning benchmark, while OpenAI's GPT-5.3 focused on higher knowledge density per byte in smaller architectures.",
+          "source_url": "https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026"
+        },
+        {
+          "fact": "Anthropic's Claude introduced 'adaptive thinking' — dynamically assessing prompt complexity and allocating more computational resources for complex logic problems while responding instantly to simpler queries.",
+          "source_url": "https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026"
+        },
+        {
+          "fact": "Native multimodality became the standard in 2026, with models like DeepSeek V4 (1 trillion parameters) processing text, image, audio, and video seamlessly within a single foundational model without bolt-on modules.",
+          "source_url": "https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026"
+        },
+        {
+          "fact": "Context windows expanded to 1 million tokens and beyond, enabling models to digest entire codebases, hundreds of long documents, or hours of video/audio transcripts in a single prompt.",
+          "source_url": "https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026"
+        },
+        {
+          "fact": "Mixture-of-Experts (MoE) architectures (used by Mistral, DeepSeek) became a key efficiency breakthrough, routing inputs through specialist expert layers to enable 10x larger models without proportional cost increases.",
+          "source_url": "https://www.clarifai.com/blog/llms-and-ai-trends"
+        },
+        {
+          "fact": "Inference costs plummeted roughly 10x for top-tier models, driven by hardware innovations like Nvidia's Vera Rubin platform (H300 GPUs), Meta's custom MTIA 500 chips, and AMD's Ryzen AI 400 series pushing AI to local devices.",
+          "source_url": "https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026"
+        },
+        {
+          "fact": "The most significant paradigm shift was from generative AI to Agentic AI — systems that understand goals, create plans, and independently interact with software tools to execute complex multi-step workflows autonomously. Gartner predicted 40% of enterprise apps would incorporate task-specific AI agents by end of 2026.",
+          "source_url": "https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026"
+        }
+      ],
+      "sources": [
+        "https://www.switas.com/articles/the-ai-avalanche-7-breakthroughs-redefining-march-2026",
+        "https://www.clarifai.com/blog/llms-and-ai-trends"
+      ],
+      "summary": "LLMs released in 2026 are defined by several key technical breakthroughs: a shift from raw parameter scaling to \"cognitive density\" and advanced chain-of-thought reasoning (e.g., Gemini 3.1 Pro doubling ARC-AGI-2 scores, GPT-5.3's knowledge-per-byte efficiency, Claude's \"adaptive thinking\"); native multimodality where text/image/audio/video are processed in a single model (e.g., DeepSeek V4 at 1 trillion parameters); context windows reaching 1 million+ tokens; the rise of Agentic AI capable of autonomous multi-step workflows; Mixture-of-Experts (MoE) architectures enabling massive scale at reduced compute cost; and roughly 10x inference cost reductions making frontier models accessible to smaller organizations.",
+      "_tokens": 42495,
+      "_iterations": 4,
+      "sub_question": "What were the key technical breakthroughs or new capabilities introduced by LLMs released in 2026 (e.g., longer context windows, multimodal abilities, reasoning improvements, new architectures)?",
+      "sub_id": "q3"
+    }
+  ],
+  "metrics": {
+    "phases": {
+      "planning": {
+        "duration_s": 16.65,
+        "input_tokens": 11423,
+        "output_tokens": 595
+      },
+      "researching": {
+        "duration_s": 157.83,
+        "total_tokens": 160918,
+        "n_researchers": 3
+      },
+      "synthesizing": {
+        "duration_s": 23.54,
+        "input_tokens": 9135,
+        "output_tokens": 1114
+      }
+    },
+    "total_duration_s": 198.02,
+    "total_tokens": 183185
+  }
+}
