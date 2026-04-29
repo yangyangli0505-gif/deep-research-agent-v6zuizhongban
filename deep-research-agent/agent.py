@@ -1,27 +1,28 @@
 """
-BaseAgent v3.1 - 加入 Context Compression
-=========================================
+BaseAgent v3.2 - 修复 Context Compression Timing Bug
+====================================================
 
-v3.1 改动（相比 Day 2 的 BaseAgent）:
-1. 加入 token monitor：每轮 LLM 调用前估算 messages 总 token
-2. 超过 threshold 时触发 compress_messages
-3. 压缩失败兜底：hard_truncate_fallback
-4. AgentResult 多了 compression_count 字段，记录触发了几次
+v3.2 改动（基于 v3.1 实测发现）:
 
-设计哲学:
-- harness 视角：BaseAgent 是 harness，LLM 是 intelligence
-- 压缩是 harness 的事，不是 LLM 的事
-- LLM 不知道自己被压缩了——它只看到 messages 短了，继续工作
+实测 v3.1 发现 threshold 触发时机有问题：
+- 设计假设：每轮 LLM 调用前 _maybe_compress()，70% 触发
+- 实际现象：经常 100%+ 才触发，原因是 tool_result（web_fetch 网页内容）
+  在 LLM 调用之后才入 messages，下一轮才被检查
+- 影响：极端情况下单次 fetch 可能把 messages 推到 110-120%，撞 context window 上限
 
-为什么 threshold 是 70% 不是 90%?
-- 90% 触发太晚，压缩调用本身要消耗 token
-- 70% 留 30% buffer 给压缩调用 + 当前轮输出 + 安全边际
-- 这是经验值，learn-claude-code 类似策略也在 70-75%
+修复（two-layer defense）:
+1. 维持事前检查：每轮 LLM 调用前检查（防 messages 已经接近阈值）
+2. 新增事后检查：tool_result 入 messages 后立即检查（防单次大 fetch 撑爆）
 
-为什么压缩用相同 model 不用更轻的?
-- 我们走中转站，模型选择有限
-- 如果是官方 API，可以用 haiku 做压缩（便宜 5x）
-- 这是个可优化点，README 列入 limitations
+为什么不一开始就这样设计？
+- 这就是 "Test in production" 的价值——只有真跑长 query 才暴露
+- 文档里看 ReAct 教程根本不会提这个细节
+- 这是工程师从"写得出"到"写得对"的差距，需要实测才知道
+
+设计哲学（面试讲点）:
+- 防御性编程：永远假设 messages 大小可能突变（fetch 整个网页）
+- Two-layer defense: 事前检查 + 事后检查，互补而非冗余
+- Fail safe: 即使两层都漏，hard truncate 兜底，绝不崩溃
 """
 
 import os
@@ -36,13 +37,11 @@ from compression import compress_messages, hard_truncate_fallback
 load_dotenv()
 
 
-# Claude opus/sonnet context window
 DEFAULT_CONTEXT_WINDOW = 200_000
-DEFAULT_COMPRESSION_THRESHOLD = 0.70  # 70%
+DEFAULT_COMPRESSION_THRESHOLD = 0.70
 
 
 class AgentResult:
-    """封装 agent 运行结果。"""
     def __init__(
         self,
         final_text: str,
@@ -51,7 +50,10 @@ class AgentResult:
         input_tokens: int = 0,
         output_tokens: int = 0,
         error: Optional[str] = None,
-        compression_count: int = 0,  # v3.1 新增
+        compression_count: int = 0,
+        # v3.2 新增：分别记录两层触发次数
+        compression_pre_call: int = 0,
+        compression_post_tool: int = 0,
     ):
         self.final_text = final_text
         self.messages = messages
@@ -60,6 +62,8 @@ class AgentResult:
         self.output_tokens = output_tokens
         self.error = error
         self.compression_count = compression_count
+        self.compression_pre_call = compression_pre_call
+        self.compression_post_tool = compression_post_tool
 
     @property
     def success(self) -> bool:
@@ -70,12 +74,13 @@ class AgentResult:
             f"AgentResult(success={self.success}, "
             f"iterations={self.iterations}, "
             f"tokens={self.input_tokens}+{self.output_tokens}, "
-            f"compressions={self.compression_count})"
+            f"compressions={self.compression_count} "
+            f"[pre={self.compression_pre_call}, post={self.compression_post_tool}])"
         )
 
 
 class BaseAgent:
-    """通用 ReAct Agent 基类，含 context compression。"""
+    """v3.2: BaseAgent with two-layer compression defense."""
 
     def __init__(
         self,
@@ -90,12 +95,6 @@ class BaseAgent:
         compression_threshold: float = DEFAULT_COMPRESSION_THRESHOLD,
         enable_compression: bool = True,
     ):
-        """
-        Args:
-            context_window: 模型 context window 上限（默认 200K，Claude opus/sonnet 标准）
-            compression_threshold: 触发压缩的比例（默认 0.70 = 70%）
-            enable_compression: 是否启用压缩（False 时退回 v3 行为，便于 A/B 对比）
-        """
         self.client = Anthropic(
             api_key=os.getenv("ANTHROPIC_API_KEY"),
             base_url=os.getenv("ANTHROPIC_BASE_URL") or None,
@@ -115,7 +114,10 @@ class BaseAgent:
         self.messages: list[dict] = []
         self.total_input_tokens = 0
         self.total_output_tokens = 0
-        self.compression_count = 0  # v3.1 新增
+        self.compression_count = 0
+        # v3.2 新增：分层统计
+        self.compression_pre_call = 0
+        self.compression_post_tool = 0
 
     def _build_tool_schemas(self) -> list[dict]:
         return [
@@ -143,9 +145,12 @@ class BaseAgent:
         if self.verbose:
             print(f"[{self.name}] {msg}")
 
-    def _maybe_compress(self) -> bool:
+    def _maybe_compress(self, trigger_point: str = "pre_call") -> bool:
         """检查是否需要压缩 messages，需要则执行。
 
+        Args:
+            trigger_point: "pre_call"（LLM 调用前）或 "post_tool"（工具执行后）
+                          仅用于日志和统计，逻辑相同
         Returns:
             True if compression happened, False otherwise.
         """
@@ -159,11 +164,10 @@ class BaseAgent:
             return False
 
         self._log(
-            f"⚠️  Context near limit: {current_tokens}/{self.context_window} tokens "
-            f"({100 * current_tokens / self.context_window:.0f}%) → compressing..."
+            f"⚠️  [{trigger_point}] Context near limit: {current_tokens}/{self.context_window} "
+            f"tokens ({100 * current_tokens / self.context_window:.0f}%) → compressing..."
         )
 
-        # 尝试 LLM 压缩
         compressed = compress_messages(
             self.messages,
             self.client,
@@ -177,6 +181,10 @@ class BaseAgent:
             self.messages = compressed
             new_tokens = estimate_messages_tokens(self.messages)
             self.compression_count += 1
+            if trigger_point == "pre_call":
+                self.compression_pre_call += 1
+            else:
+                self.compression_post_tool += 1
             self._log(
                 f"✅ Compression done: {old_tokens} → {new_tokens} tokens "
                 f"({100 * (1 - new_tokens / old_tokens):.0f}% reduction)"
@@ -187,6 +195,10 @@ class BaseAgent:
         self._log("⚠️  LLM compression failed, falling back to hard truncate")
         self.messages = hard_truncate_fallback(self.messages, keep_first=1, keep_last=3)
         self.compression_count += 1
+        if trigger_point == "pre_call":
+            self.compression_pre_call += 1
+        else:
+            self.compression_post_tool += 1
         return True
 
     def run(self, user_input: str) -> AgentResult:
@@ -194,12 +206,14 @@ class BaseAgent:
         self.total_input_tokens = 0
         self.total_output_tokens = 0
         self.compression_count = 0
+        self.compression_pre_call = 0
+        self.compression_post_tool = 0
 
         self._log(f"START: {user_input[:100]}...")
 
         for iteration in range(self.max_iterations):
-            # v3.1 NEW: 每轮 LLM 调用前检查是否需要压缩
-            self._maybe_compress()
+            # ===== Layer 1: 事前检查 =====
+            self._maybe_compress(trigger_point="pre_call")
 
             try:
                 kwargs = {
@@ -226,6 +240,8 @@ class BaseAgent:
                     output_tokens=self.total_output_tokens,
                     error=error_msg,
                     compression_count=self.compression_count,
+                    compression_pre_call=self.compression_pre_call,
+                    compression_post_tool=self.compression_post_tool,
                 )
 
             self.messages.append({"role": "assistant", "content": response.content})
@@ -237,7 +253,8 @@ class BaseAgent:
                 self._log(
                     f"DONE in {iteration + 1} iterations, "
                     f"tokens: {self.total_input_tokens}+{self.total_output_tokens}, "
-                    f"compressions: {self.compression_count}"
+                    f"compressions: {self.compression_count} "
+                    f"(pre={self.compression_pre_call}, post={self.compression_post_tool})"
                 )
                 return AgentResult(
                     final_text=final_text,
@@ -246,6 +263,8 @@ class BaseAgent:
                     input_tokens=self.total_input_tokens,
                     output_tokens=self.total_output_tokens,
                     compression_count=self.compression_count,
+                    compression_pre_call=self.compression_pre_call,
+                    compression_post_tool=self.compression_post_tool,
                 )
 
             if response.stop_reason == "tool_use":
@@ -256,12 +275,25 @@ class BaseAgent:
                     if block.type == "tool_use":
                         self._log(f"  → {block.name}({json.dumps(block.input, ensure_ascii=False)[:100]})")
                         result = self._execute_tool(block.name, block.input)
+
+                        # v3.2 新增：单条 tool_result 大小预警
+                        if len(result) > 5000:
+                            self._log(
+                                f"  ℹ️  Large tool_result: {len(result)} chars "
+                                f"(~{len(result) // 4} tokens)"
+                            )
+
                         tool_results.append({
                             "type": "tool_result",
                             "tool_use_id": block.id,
                             "content": result,
                         })
                 self.messages.append({"role": "user", "content": tool_results})
+
+                # ===== Layer 2: 事后检查（v3.2 关键修复）=====
+                # tool_result 入 messages 后立即检查，防止单次大 fetch 撑爆
+                self._maybe_compress(trigger_point="post_tool")
+
                 continue
 
             self._log(f"unexpected stop_reason: {response.stop_reason}")
@@ -273,6 +305,8 @@ class BaseAgent:
                 output_tokens=self.total_output_tokens,
                 error=f"Unexpected stop_reason: {response.stop_reason}",
                 compression_count=self.compression_count,
+                compression_pre_call=self.compression_pre_call,
+                compression_post_tool=self.compression_post_tool,
             )
 
         return AgentResult(
@@ -283,4 +317,6 @@ class BaseAgent:
             output_tokens=self.total_output_tokens,
             error=f"Max iterations ({self.max_iterations}) reached",
             compression_count=self.compression_count,
+            compression_pre_call=self.compression_pre_call,
+            compression_post_tool=self.compression_post_tool,
         )
