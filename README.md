@@ -1,3 +1,4 @@
+[English](README.md) | [中文](README.zh.md)
 # Deep Research Agent
 
 > A composable multi-agent research system built from scratch in pure Python.
